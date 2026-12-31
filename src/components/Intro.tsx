@@ -1,23 +1,21 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import portrait from "@/assets/portrait.webp";
 import { projects } from "@/content/projects";
 import { factCount, field, hubs } from "@/lib/field";
 import { search } from "@/lib/search";
 import type { Pointer } from "./Field3D";
 import { FieldStill } from "./FieldStill";
 import { SearchIcon } from "./icons";
-import styles from "./Hero.module.css";
+import styles from "./Intro.module.css";
 
 const Field3D = dynamic(() => import("./Field3D"), { ssr: false });
 
 const TOPICS = ["AI", "SQL Server", "React", "Payments", "Urdu"];
-const SHOWN = 4;
+const SHOWN = 5;
 
 function canRender3D() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -30,7 +28,7 @@ function canRender3D() {
 type Tip = { index: number; x: number; y: number };
 
 /** `children` is the introduction, rendered on the server. */
-export function Hero({ children }: { children: ReactNode }) {
+export function Intro({ children }: { children: ReactNode }) {
   const router = useRouter();
   const section = useRef<HTMLElement>(null);
   const pointer = useRef<Pointer>({ x: 0, y: 0, inside: false });
@@ -71,13 +69,12 @@ export function Hero({ children }: { children: ReactNode }) {
   }, []);
 
   const move = (e: React.PointerEvent) => {
-    const stage = section.current?.querySelector(`.${styles.stage}`)?.getBoundingClientRect();
-    if (!stage || e.pointerType === "touch") return;
-    const free = !(e.target as Element).closest("a, button, input, p, ul");
+    if (e.pointerType === "touch") return;
+    const box = e.currentTarget.getBoundingClientRect();
     pointer.current = {
-      x: ((e.clientX - stage.left) / stage.width) * 2 - 1,
-      y: 1 - ((e.clientY - stage.top) / stage.height) * 2,
-      inside: free,
+      x: ((e.clientX - box.left) / box.width) * 2 - 1,
+      y: 1 - ((e.clientY - box.top) / box.height) * 2,
+      inside: true,
     };
   };
 
@@ -85,27 +82,17 @@ export function Hero({ children }: { children: ReactNode }) {
   const tipProject = tipPoint && projects[tipPoint.project];
 
   return (
-    <section
-      ref={section}
-      className={styles.hero}
-      onPointerMove={move}
-      onPointerLeave={() => (pointer.current.inside = false)}
-      onClick={(e) => {
-        if (tipProject && !(e.target as Element).closest("a, button, input, label")) {
-          router.push(`/work/${tipProject.slug}`);
-        }
-      }}
-      data-pointing={tip ? true : undefined}
-    >
-      <div className={styles.intro}>
-        <h1 className={styles.name}>
-          <span>Kamran</span> <span>Ahmed</span>
-        </h1>
-        {children}
-      </div>
+    <section ref={section} className={styles.intro} aria-label="Introduction">
+      <div className={styles.words}>{children}</div>
 
-      <div className={styles.stage}>
-        <div className={styles.sun} aria-hidden="true" />
+      <div
+        className={styles.stage}
+        aria-hidden="true"
+        onPointerMove={move}
+        onPointerLeave={() => (pointer.current.inside = false)}
+        onClick={() => tipProject && router.push(`/work/${tipProject.slug}`)}
+        data-pointing={tip ? true : undefined}
+      >
         <FieldStill lit={lit} hidden={ready} />
         {use3D && (
           <div className={styles.canvas} data-ready={ready || undefined}>
@@ -118,16 +105,8 @@ export function Hero({ children }: { children: ReactNode }) {
             />
           </div>
         )}
-        <Image
-          src={portrait}
-          alt="Painted portrait of Kamran Ahmed, with dark hair and a beard, in front of a setting sun"
-          className={styles.portrait}
-          sizes="(max-width: 900px) 84vw, 44vw"
-          preload
-          draggable={false}
-        />
         {tip && tipPoint && tipProject && (
-          <div className={styles.tip} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
+          <div className={styles.tip} style={{ left: tip.x, top: tip.y }}>
             {tipPoint.fact >= 0 && <span>{tipProject.facts[tipPoint.fact]}</span>}
             <strong>{tipProject.name}</strong>
           </div>

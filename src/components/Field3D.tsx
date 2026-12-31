@@ -5,12 +5,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "rea
 import * as THREE from "three";
 import { CAMERA, field, hubs } from "@/lib/field";
 
-const HAZE = new THREE.Color("#7079b4");
-const HUB = new THREE.Color("#b4bdf0");
-const LIT = new THREE.Color("#ffd3a6");
-const THREAD = new THREE.Color("#333a70");
-const LINK = new THREE.Color("#d98f78");
-const DIM = new THREE.Color("#1c2250");
+const HAZE = new THREE.Color("#6d8a90");
+const HUB = new THREE.Color("#a9c6c8");
+const LIT = new THREE.Color("#5fd6c0");
+const THREAD = new THREE.Color("#42606a");
+const LINK = new THREE.Color("#3d9a8c");
+const DIM = new THREE.Color("#2c434b");
 
 export type Pointer = { x: number; y: number; inside: boolean };
 
@@ -42,23 +42,11 @@ function Scene({ lit, pointer, onHover, onReady }: SceneProps) {
 
   const sim = useRef<Simulation | null>(null);
 
-  // Matching facts leave for an arc around the disc, still tied to their project.
-  const targets = useMemo(() => {
-    // Left to right by project, so threads do not cross the face.
-    const ordered = [...lit]
-      .filter((i) => field[i].fact >= 0)
-      .sort((a, b) => field[hubs[field[a].project]].x - field[hubs[field[b].project]].x);
-    const place = new Map(ordered.map((index, n) => [index, n]));
-    return field.map((p, i) => {
-      const n = place.get(i);
-      if (n === undefined) return new THREE.Vector3(p.x * aspect, p.y, p.z);
-      const ring = n % 2;
-      const t = ordered.length === 1 ? 0.2 : n / (ordered.length - 1);
-      const angle = Math.PI * (1.12 - 1.24 * t);
-      const radius = 0.75 + ring * 0.12;
-      return new THREE.Vector3(Math.cos(angle) * radius, -0.03 + Math.sin(angle) * radius, 0);
-    });
-  }, [lit, aspect]);
+  // Matching facts come forward, still tied to their project.
+  const targets = useMemo(
+    () => field.map((p, i) => new THREE.Vector3(p.x * aspect, p.y, p.z + (lit.has(i) && p.fact >= 0 ? 0.35 : 0))),
+    [lit, aspect],
+  );
 
   const lines = useMemo(() => {
     const geometry = new THREE.BufferGeometry();
@@ -103,7 +91,7 @@ function Scene({ lit, pointer, onHover, onReady }: SceneProps) {
       const pos = s.position[i];
       if (!s.started) pos.copy(targets[i]);
       else pos.lerp(targets[i], ease);
-      const wanted = p.r * (lit.has(i) ? (p.fact < 0 ? 1.15 : 1.7) : lit.size ? 0.8 : 1) * (hovered.current === i ? 1.8 : 1);
+      const wanted = p.r * (lit.has(i) ? (p.fact < 0 ? 1.15 : 1.7) : lit.size ? 0.7 : 1) * (hovered.current === i ? 1.8 : 1);
       s.scale[i] += (wanted - s.scale[i]) * ease;
       s.matrix.makeScale(s.scale[i], s.scale[i], s.scale[i]).setPosition(pos);
       m.setMatrixAt(i, s.matrix);

@@ -1,5 +1,5 @@
 import { field, hubs, project2d } from "@/lib/field";
-import styles from "./Hero.module.css";
+import styles from "./Intro.module.css";
 
 const px = (n: number) => (n * 100).toFixed(1);
 
@@ -17,7 +17,7 @@ export function FieldStill({ lit, hidden }: { lit: Set<number>; hidden: boolean 
       {field.map((pt, i) => {
         const p = project2d(pt);
         const hub = project2d(field[hubs[pt.project]]);
-        const size = (pt.r * p.k * 900).toFixed(1);
+        const size = (pt.r * p.k * 330).toFixed(1);
         return (
           <g key={i} data-lit={lit.has(i) || undefined}>
             {pt.fact >= 0 && (

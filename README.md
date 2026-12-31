@@ -26,9 +26,11 @@ Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A pr
 
 ## How the look works
 
-The page background is one gradient, from night at the top to last light at the bottom. Content sits on the shared `.panel` surface, and each project only adds a `tint`, a soft light in one corner. `src/assets/portrait.webp` is a painted version of a real photo, made with AnimeGAN2 and relit to match the sun behind it.
+On wide screens the photo, name and menu stay in a panel on the left (`Header.tsx`) and the page scrolls beside it. On small screens the panel becomes a bar. Content sits on one surface, `.panel`. The colours are tokens at the top of `globals.css`: slate backgrounds, teal for actions, amber for project status.
 
-## How the hero works
+`ProjectTile.tsx` draws every project on the home page. Its short lists come from `built` and `lessons` in `learning.ts`; the project page uses the longer fields. `src/assets/portrait.webp` is a plain crop of the original photo.
+
+## How the map of dots works
 
 Each dot is one entry from a project's `facts`. `src/lib/field.ts` places them, `src/lib/search.ts` is the keyword search shared with the Work page, and two components draw them:
 

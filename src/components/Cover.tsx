@@ -22,7 +22,7 @@ export function Cover({ project, sizes, preload, className = "" }: Props) {
       ) : (
         <div
           className={`${styles.words} ${className}`}
-          data-long={(coverText?.length ?? 0) > 3 || undefined}
+         
           style={{ "--tint": tint } as React.CSSProperties}
         >
           {coverText?.map((line) => <span key={line}>{line}</span>)}

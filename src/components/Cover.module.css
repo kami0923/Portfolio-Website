@@ -1,16 +1,2 @@
-.image { width: 100%; border-radius: var(--radius); }
-.words {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: min(42vw, 30rem);
-  padding: clamp(1.5rem, 4vw, 4rem);
-  border-radius: var(--radius);
-  background: linear-gradient(150deg, color-mix(in oklab, var(--tint) 62%, #14173c), color-mix(in oklab, var(--tint) 16%, #171a45) 85%);
-  font-size: clamp(2.25rem, 7.4vw, 7rem);
-  font-weight: 680;
-  font-stretch: 106%;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.words[data-long] { font-size: clamp(1.75rem, 4.6vw, 4.25rem); letter-spacing: -0.025em; }
+.image { width: 100%; border-radius: 10px; }
+.words { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 9; padding: 1.25rem 1.4rem; border-radius: 10px; background: linear-gradient(155deg, color-mix(in oklab, var(--tint) 34%, #243a41), #294047 80%); font-size: 1.5rem; font-weight: 640; line-height: 1.25; letter-spacing: -0.02em; }

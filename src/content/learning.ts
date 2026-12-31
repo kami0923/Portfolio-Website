@@ -3,6 +3,10 @@
  * its history, or from the live site where the code is private.
  */
 export type Learning = {
+  /** Short lines for the project's tile. */
+  built: string[];
+  lessons: string[];
+  /** Longer version for the project's page. */
   learned: string[];
   /** Outside services, libraries and platform features, with what each one does here. */
   integrated: { name: string; purpose: string }[];
@@ -12,6 +16,17 @@ export type Learning = {
 
 export const learning: Record<string, Learning> = {
   schoolwave: {
+    built: [
+      "Monthly fee invoices, fines and payroll",
+      "An automatic timetable without clashes",
+      "Exam marks that become result cards",
+      "AI lesson plans in English and Urdu",
+    ],
+    lessons: [
+      "One mark can serve teacher, parent and principal",
+      "Permissions come first when each role has its own screen",
+      "AI should stop at a draft and let the teacher decide",
+    ],
     learned: [
       "One record can serve many people. A mark entered once feeds the result card, the parent's phone and the principal's alerts.",
       "In a school system permissions come first, because almost every screen looks different to each role.",
@@ -29,6 +44,17 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "knowledgebase-api": {
+    built: [
+      "Text extraction from PDF and Word",
+      "Semantic search over saved embeddings",
+      "Answers that cite numbered sources",
+      "Clean Architecture in four projects",
+    ],
+    lessons: [
+      "Sending only the passages that fit beats sending the whole file",
+      "How cosine similarity measures meaning",
+      "Checking ownership inside the query itself",
+    ],
     learned: [
       "Why retrieval matters. I first put the whole document in the prompt, then replaced that with only the passages that fit the question.",
       "How to split text on its natural breaks, with an overlap, so a passage still makes sense alone.",
@@ -49,6 +75,17 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "meridian-commerce": {
+    built: [
+      "Orders, stock and customers in one dashboard",
+      "Cash on delivery and bank transfer",
+      "Eleven store designs, also in Urdu",
+      "A phone app for merchants",
+    ],
+    lessons: [
+      "An order must reserve its stock",
+      "Local payment habits shape the design",
+      "A design system pays off across many stores",
+    ],
     learned: [
       "A shop platform is several products at once: a storefront, a dashboard, and the rules that keep them in step.",
       "Local habits shape the design. Cash on delivery, bank transfer and WhatsApp matter as much as the cart.",
@@ -66,6 +103,16 @@ export const learning: Record<string, Learning> = {
     ],
   },
   tasksync: {
+    built: [
+      "Shared workspaces with owner-only control",
+      "Tasks with priority, assignee and due date",
+      "Board, search, filters and an overview",
+    ],
+    lessons: [
+      "One permission check that every route passes",
+      "Axios interceptors for the token and its expiry",
+      "A due date belongs to the user's time zone",
+    ],
     learned: [
       "To put the permission check in one place that every workspace route passes through.",
       "To let Axios interceptors add the login token and handle its expiry, so no screen has to.",
@@ -84,6 +131,16 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "weather-app": {
+    built: [
+      "Hourly and daily forecast for any city",
+      "Six skies that follow the real conditions",
+      "Weather for your own location",
+    ],
+    lessons: [
+      "Async requests and handling the ones that fail",
+      "Finding the useful part of nested JSON",
+      "Saving the last city between visits",
+    ],
     learned: [
       "How async and await work with fetch, and how to catch a request that fails.",
       "How to find my way through nested JSON and show only what a person needs.",
@@ -100,6 +157,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "shopping-cart": {
+    built: [
+      "Add, remove and change quantities",
+      "A cart that survives a refresh",
+    ],
+    lessons: [
+      "One listener can serve a whole list",
+      "Draw the page from the cart, never the other way",
+    ],
     learned: [
       "Event delegation: one listener on the list instead of one on every button.",
       "To treat the cart array as the truth and draw the page from it after each change.",
@@ -111,6 +176,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "to-do": {
+    built: [
+      "Due dates, priorities and search",
+      "A date that fills as tasks are done",
+    ],
+    lessons: [
+      "Saving a list as JSON and reading it back",
+      "How events bubble, and when to stop them",
+    ],
     learned: [
       "To save a list as JSON and read it back safely.",
       "How events bubble, and when to stop them.",
@@ -122,6 +195,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "currency-converter": {
+    built: [
+      "Live conversion in both directions",
+      "A custom hook that loads the rates",
+    ],
+    lessons: [
+      "Keeping data fetching out of the component",
+      "A failed request needs its own message",
+    ],
     learned: [
       "To move data fetching into a custom hook and keep the component about the screen.",
       "How useEffect runs again when the chosen currency changes.",
@@ -137,6 +218,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "hoorains-collection": {
+    built: [
+      "A partner programme website in TypeScript",
+      "An application form that sends by email",
+    ],
+    lessons: [
+      "Working in one repository with branches and pull requests",
+      "Checking form values with a schema",
+    ],
     learned: [
       "To work with someone else in one repository: a branch each, pull requests, and merge conflicts.",
       "How TypeScript and a schema catch a wrong form value before it is sent.",
@@ -154,6 +243,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "sfsb-group": {
+    built: [
+      "Seven pages on one stylesheet",
+      "Three languages: English, German, Spanish",
+    ],
+    lessons: [
+      "Planning a layout for longer translations",
+      "Revealing content on scroll without a library",
+    ],
     learned: [
       "To share one stylesheet and one script across seven pages.",
       "To plan for three languages, where the same sentence can be much longer.",
@@ -169,6 +266,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "login-pages": {
+    built: [
+      "Login and signup with clear messages",
+      "A door that opens as the form fills",
+    ],
+    lessons: [
+      "Labels, input types and errors beside the field",
+      "Responsive layout in my own CSS",
+    ],
     learned: [
       "How a good form is built: labels, the right input types, and errors beside the field.",
       "How to lay out a page that works on a phone as well as a desktop.",
@@ -180,6 +285,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "tea-manager": {
+    built: [
+      "Five REST endpoints in Express",
+      "Clear answers when an item is missing",
+    ],
+    lessons: [
+      "How HTTP methods map to create, read, update, delete",
+      "Which status code tells the caller what happened",
+    ],
     learned: [
       "How GET, POST, PUT and DELETE map to reading, adding, changing and removing.",
       "Which status code tells the caller what happened.",
@@ -194,6 +307,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "huffman-encoder": {
+    built: [
+      "Encoding and decoding text files",
+      "A code tree built from letter counts",
+    ],
+    lessons: [
+      "How a greedy choice gives the shortest codes",
+      "Sharing one C++ codebase in a team",
+    ],
     learned: [
       "How a greedy choice, always joining the two rarest nodes, gives the shortest codes.",
       "How recursion walks a tree to read a code for each character.",
@@ -206,6 +327,14 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "restaurant-system": {
+    built: [
+      "Classes for people, menus and orders",
+      "An admin menu in the console",
+    ],
+    lessons: [
+      "Building a program from classes that own others",
+      "Splitting headers from source files",
+    ],
     learned: [
       "To build a program from classes that own other classes.",
       "To split declarations into headers and code into source files.",
@@ -216,6 +345,17 @@ export const learning: Record<string, Learning> = {
     ],
   },
   "clinic-appointments": {
+    built: [
+      "Booking from live free slots",
+      "Four roles, each with its own view",
+      "A history of every change",
+      "A PDF confirmation slip",
+    ],
+    lessons: [
+      "Working out free times from rules, not stored slots",
+      "A transaction stops two people taking one time",
+      "An API contract keeps both sides in step",
+    ],
     learned: [
       "To plan first. The layers, roles and rules were written down before the code.",
       "To work out free times from a few rules instead of storing every slot.",

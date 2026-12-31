@@ -11,8 +11,8 @@ export function ProjectLinks({ project, details = false }: { project: Project; d
     <div className={styles.links}>
       <div className={styles.row}>
         {details && (
-          <Link href={`/work/${slug}`} className="button">
-            Read about it<span className="sr">: {name}</span>
+          <Link href={`/work/${slug}`} className="button solid">
+            Full details<span className="sr">: {name}</span>
           </Link>
         )}
         {live && (

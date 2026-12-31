@@ -1,42 +1,44 @@
-/* The colour of the sky is registered so that it can fade from one to the next. */
-@property --tint { syntax: "<color>"; inherits: true; initial-value: transparent; }
-
 :root {
-  --bg: #0f1433;
-  --raised: #1b2050;
-  --surface: rgb(255 255 255 / 0.05);
-  --line: rgb(255 255 255 / 0.13);
-  --field: #8e95c4;
-  --text: #f5f1f2;
-  --soft: #c3c5dc;
-  --accent: #ffbb8e;
-  --on-accent: #1d1130;
-  --sunset: linear-gradient(165deg, #ffc58d, #f3937c 52%, #e0687a);
+  --bg: #18272d;
+  --surface: #21343b;
+  --raised: #2d444c;
+  --line: #3a535b;
+  --field: #7d9aa1;
+  --text: #edf3f2;
+  --soft: #bccccf;
+  --accent: #62d4c0;
+  --accent-strong: #8be5d5;
+  --on-accent: #0b211f;
+  --amber: #f3bd6b;
 
-  --gutter: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 90rem) / 2));
-  --header: 68px;
-  --space: clamp(5rem, 9vw, 8.5rem);
+  --gutter: clamp(1.1rem, 2.6vw, 2.5rem);
+  --gap: clamp(0.85rem, 1.2vw, 1.15rem);
+  --section: clamp(2.75rem, 4.5vw, 4rem);
   --radius: 16px;
-  --radius-panel: clamp(22px, 2.4vw, 34px);
+  --bar: 0px;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-height: 100%; color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
-/* One sky for the whole page: night at the top, last light at the bottom. */
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1.5rem); -webkit-text-size-adjust: 100%; }
 body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
   margin: 0;
-  background: var(--bg) linear-gradient(#0f1433, #171a43 32%, #281d4c 64%, #40234f 86%, #56294f);
+  background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif;
+  font: 400 0.97rem/1.55 var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+.page { max-width: 80rem; width: 100%; margin-inline: auto; padding: 1.75rem var(--gutter) 0; }
 main:focus { outline: none; }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { line-height: 1.06; letter-spacing: -0.022em; font-weight: 640; text-wrap: balance; }
-h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); font-stretch: 106%; }
-h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.015em; font-weight: 640; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 2.6vw, 2.35rem); }
+h2 { font-size: clamp(1.4rem, 1.8vw, 1.65rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 0.92rem; letter-spacing: 0; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -44,53 +46,47 @@ button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
-.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 40; padding: 0.7rem 1rem; background: var(--accent); color: var(--on-accent); border-radius: 10px; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 40; padding: 0.7rem 1rem; background: var(--accent); color: var(--on-accent); border-radius: 10px; }
 .skip:focus { top: 0.75rem; }
-
-.text { font-family: var(--font-text), Georgia, serif; font-size: clamp(1.18rem, 1.4vw, 1.32rem); line-height: 1.55; }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 50px;
-  padding: 0.6rem 1.5rem;
-  border: 1.5px solid rgb(255 255 255 / 0.42);
-  border-radius: 999px;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--field);
+  border-radius: 10px;
   background: none;
-  font-weight: 600;
+  font-weight: 580;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.25s, border-color 0.25s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
-.button:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.7); }
+.button:hover { background: var(--raised); }
 .button.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.button.solid:hover { background: #ffd2b0; border-color: #ffd2b0; }
+.button.solid:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 
-/* Every group of content sits on the same soft surface, lit by its own colour. */
-.panel {
-  position: relative;
-  padding: clamp(1.5rem, 4.4vw, 4rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background:
-    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--tint) 46%, transparent), transparent 72%),
-    var(--surface);
-  overflow: clip;
-  transition: --tint 0.7s;
+/* The one surface everything sits on. */
+.panel { padding: clamp(1.15rem, 1.9vw, 1.6rem); border-radius: var(--radius); background: var(--surface); }
+.section { margin-top: var(--section); }
+.section > h2 { margin-bottom: 1.1rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips > li { padding: 0.2rem 0.65rem; border-radius: 7px; background: var(--raised); font-size: 0.88rem; }
+.ticks { display: grid; gap: 0.3rem; }
+.ticks > li { position: relative; padding-left: 1rem; color: var(--soft); }
+.ticks > li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.soft { color: var(--soft); }
+
+::view-transition-group(.cover) { animation-duration: 380ms; animation-timing-function: var(--ease); }
+
+@media (max-width: 1000px) {
+  :root { --bar: 60px; }
+  body { display: block; }
+  .page { padding-top: 1rem; }
 }
-
-/* Content rises gently as it comes into view, where the browser can do it without scripts. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 300px; }
-  }
-}
-@keyframes rise { from { opacity: 0.2; transform: translateY(44px); } }
-
-::view-transition-group(.cover) { animation-duration: 420ms; animation-timing-function: var(--ease); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,49 +1,61 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import portrait from "@/assets/portrait.webp";
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
-import { KnowledgeBase, Meridian, SchoolWave, TaskSync } from "@/components/home/Leads";
-import { MoreWork } from "@/components/home/More";
-import { Weather } from "@/components/home/Weather";
-import { Hero } from "@/components/Hero";
-import { OutIcon } from "@/components/icons";
-import { ProjectLinks } from "@/components/ProjectLinks";
-import { Status } from "@/components/Status";
-import { profile } from "@/content/profile";
+import { Intro } from "@/components/Intro";
+import { ProjectTile } from "@/components/ProjectTile";
+import { WeatherSkies } from "@/components/WeatherSkies";
 import { getProject } from "@/content/projects";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const half = ["knowledgebase-api", "meridian-commerce", "tasksync", "clinic-appointments"];
+const apps = ["shopping-cart", "to-do", "currency-converter", "hoorains-collection", "sfsb-group", "login-pages"];
+const basics = ["tea-manager", "huffman-encoder", "restaurant-system"];
+
 export default function Home() {
-  const weather = getProject("weather-app");
   return (
     <>
-      <Hero>
-        <p className={styles.role}>{profile.role}</p>
+      <Intro>
+        {/* The side panel shows the photo on wide screens. */}
+        <Image src={portrait} alt="" sizes="(max-width: 1000px) 92vw, 1px" quality={92} className={styles.photo} />
+        <h1>I build whole products: the interface, the API and the data behind them</h1>
+        <p>
+          I study computer science at Bahria University Islamabad, work in MERN and .NET, and am
+          moving into AI engineering.
+        </p>
         <div className={styles.actions}>
-          <Link href="#work" className="button solid">View my work</Link>
+          <Link href="#work" className="button solid">See my projects</Link>
           <Link href="#contact" className="button">Contact me</Link>
         </div>
-        <p className={styles.social}>
-          <a href={profile.linkedin}>LinkedIn <OutIcon /></a>
-          <a href={profile.github}>GitHub <OutIcon /></a>
-        </p>
-      </Hero>
-      <section id="work" aria-labelledby="work-title" className={styles.work}>
-        <h2 id="work-title">Selected work</h2>
-        <SchoolWave />
-        <KnowledgeBase />
-        <Meridian />
-        <TaskSync />
-        <Weather>
-          <h3>{weather.name}</h3>
-          <Status project={weather} />
-          <p className="text">{weather.summary}</p>
-          <ProjectLinks project={weather} details />
-        </Weather>
+      </Intro>
+
+      <section id="work" className="section" aria-labelledby="work-title">
+        <h2 id="work-title">Main projects</h2>
+        <div className={styles.halves}>
+          <ProjectTile project={getProject("schoolwave")} size="wide" />
+          {half.map(getProject).map((p) => <ProjectTile key={p.slug} project={p} size="half" />)}
+          <ProjectTile project={getProject("weather-app")} size="wide" media={<WeatherSkies />} />
+        </div>
       </section>
-      <MoreWork />
+
+      <section className="section" aria-labelledby="apps-title">
+        <h2 id="apps-title">Front-end apps and websites</h2>
+        <div className={styles.thirds}>
+          {apps.map(getProject).map((p) => <ProjectTile key={p.slug} project={p} size="small" />)}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="basics-title">
+        <h2 id="basics-title">Foundations</h2>
+        <div className={styles.thirds}>
+          {basics.map(getProject).map((p) => <ProjectTile key={p.slug} project={p} size="small" />)}
+        </div>
+      </section>
+
       <About />
       <Contact />
     </>

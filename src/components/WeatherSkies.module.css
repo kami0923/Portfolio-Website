@@ -1,0 +1,11 @@
+.skies { display: grid; align-content: start; }
+.screen { display: grid; }
+.screen img { grid-area: 1 / 1; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; opacity: 0; transition: opacity 0.5s; border-radius: 10px; }
+.screen img[data-on] { opacity: 1; }
+.picker { display: flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; margin: 0.6rem 0 0; padding: 0; border: 0; }
+.picker label { position: relative; cursor: pointer; }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker span { display: block; padding: 0.3rem 0.7rem; border-radius: 8px; background: var(--raised); font-size: 0.9rem; }
+.picker label:hover span { color: var(--accent); }
+.picker input:checked + span { background: var(--accent); color: var(--on-accent); font-weight: 560; }
+.picker input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }

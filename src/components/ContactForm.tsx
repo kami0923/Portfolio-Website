@@ -59,10 +59,10 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" rows={5} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message && "message-error"} />
+        <textarea id="message" name="message" rows={4} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message && "message-error"} />
         {errors.message && <p id="message-error" className={styles.error}>{errors.message}</p>}
       </div>
-      <button type="submit" className="button">Write the email</button>
+      <button type="submit" className="button solid">Write the email</button>
       <div role="status" className={styles.status}>
         {draft === null ? (
           <p>This opens your email app with the message filled in. Nothing is sent until you press send there.</p>

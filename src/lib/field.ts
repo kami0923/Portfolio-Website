@@ -4,8 +4,8 @@ import { projects } from "@/content/projects";
 export const CAMERA = 5;
 
 /**
- * The hero field. Every project is a hub on a wide arch around the portrait,
- * and its facts scatter near it. Units: y runs from -1 (bottom) to 1 (top),
+ * The map of the work. Every project is a hub on a loose grid, and its facts
+ * scatter near it. Units: y runs from -1 (bottom) to 1 (top),
  * x from -1 to 1 across the full width of the stage, z towards the viewer.
  * The still SVG and the 3D scene both read these positions.
  */
@@ -30,51 +30,33 @@ function random(seed: number) {
   };
 }
 
-/** Keeps a point off the disc behind the portrait (radius 0.64, just below centre). */
-function clear(x: number, y: number, z: number, spare: number) {
-  const k = CAMERA / (CAMERA - z);
-  const dx = x * 1.12 * k;
-  const dy = (y + 0.03) * k;
-  const push = Math.max(1, (0.7 + spare * 0.14) / Math.hypot(dx, dy));
-  // Stay inside the canvas too, with room for the slow turn of the scene.
-  const edge = (n: number) => {
-    const over = Math.abs(n * k) - 0.72;
-    return over > 0 ? (Math.sign(n) * (0.72 + 0.24 * Math.tanh(over / 0.4))) / k : n;
-  };
-  return { x: edge(x * push), y: edge((y + 0.03) * push - 0.03) };
-}
-
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 function build(): FieldPoint[] {
   const rand = random(923);
   const count = projects.length;
   return projects.flatMap((project, p) => {
-    // Alternate sides so the largest clusters do not sit together.
-    const slot = p % 2 === 0 ? p / 2 : count - 1 - (p - 1) / 2;
-    const angle = Math.PI * (1 - slot / (count - 1));
-    const outer = p % 3 === 0 ? 1 : p % 3 === 1 ? 0.76 : 0.88;
-    const hubZ = (rand() - 0.5) * 0.9;
+    const row = p % 3;
+    const col = Math.floor(p / 3);
     const hub = {
-      ...clear(Math.cos(angle) * 0.9 * outer, 0.04 + Math.sin(angle) * 0.76 * outer, hubZ, rand()),
-      z: hubZ,
+      x: (col / (Math.ceil(count / 3) - 1)) * 1.44 - 0.72 + (row === 1 ? 0.1 : -0.05) + (rand() - 0.5) * 0.1,
+      y: (1 - row) * 0.56 + (rand() - 0.5) * 0.2,
+      z: (rand() - 0.5) * 0.7,
     };
     const facts = project.facts.map((_, fact) => {
       const a = (fact / project.facts.length) * Math.PI * 2 + rand();
-      const d = 0.13 + rand() * 0.2;
-      const z = hub.z + (rand() - 0.5) * 0.7;
-      const at = clear(hub.x + Math.cos(a) * d * 0.62, hub.y + Math.sin(a) * d, z, rand());
+      const d = 0.13 + rand() * 0.17;
       return {
-        x: round(at.x),
-        y: round(at.y),
-        z: round(z),
-        r: round(0.009 + rand() * 0.007),
+        x: round(hub.x + Math.cos(a) * d * 0.62),
+        y: round(hub.y + Math.sin(a) * d),
+        z: round(hub.z + (rand() - 0.5) * 0.6),
+        r: round(0.013 + rand() * 0.009),
         project: p,
         fact,
       };
     });
     return [
-      { x: round(hub.x), y: round(hub.y), z: round(hub.z), r: 0.021, project: p, fact: -1 },
+      { x: round(hub.x), y: round(hub.y), z: round(hub.z), r: 0.03, project: p, fact: -1 },
       ...facts,
     ];
   });
