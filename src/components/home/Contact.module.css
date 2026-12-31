@@ -1,0 +1,6 @@
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 8vw, 8rem); padding: var(--space) var(--gutter); background: var(--cobalt); color: #fff; }
+.contact :global(.text) { max-width: 30em; margin: 1.5rem 0 2rem; }
+.contact ul { display: grid; gap: 0.25rem; justify-items: start; }
+.contact li a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: clamp(1.05rem, 1.6vw, 1.35rem); font-weight: 600; text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+.contact :focus-visible { outline-color: #fff; }
+@media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,17 @@
+.pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.5rem clamp(1rem, 2vw, 2rem); }
+.pipeline svg { width: 100%; max-width: 200px; margin-left: -4%; fill: none; stroke: #b9c4d6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pipeline h3 { margin: 0.9rem 0 0.4rem; }
+.pipeline p { color: #b9c4d6; font-size: 1rem; line-height: 1.45; }
+.pipeline .guide { stroke: #8d99ff; stroke-dasharray: 2 4; stroke-width: 1.2; }
+.pipeline .dotted { stroke-dasharray: 0.1 5; stroke-width: 2.6; }
+.pipeline .far { fill: #55617a; stroke: none; }
+.pipeline .near { fill: #8d99ff; stroke: none; }
+.pipeline .question { fill: #fff; stroke: none; }
+.pipeline text { fill: #8d99ff; stroke: none; font: 700 14px var(--font-sans), sans-serif; }
+@media (max-width: 1080px) { .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .pipeline li { display: grid; grid-template-columns: 96px 1fr; column-gap: 1.25rem; align-content: center; }
+  .pipeline svg { grid-row: span 2; align-self: center; margin: 0; }
+  .pipeline h3 { margin: 0 0 0.25rem; align-self: end; }
+}

@@ -1,0 +1,29 @@
+.weather {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(3.5rem, 7vw, 7rem) var(--gutter);
+  transition: background-color 0.6s, color 0.3s;
+}
+.text { display: grid; gap: 1.25rem; justify-items: start; order: 2; }
+.screen { margin-left: calc(var(--gutter) * -1); }
+.screen > div { display: grid; }
+.screen img { grid-area: 1 / 1; width: 100%; opacity: 0; transition: opacity 0.6s; border-radius: 0 var(--radius) var(--radius) 0; }
+.screen img[data-on] { opacity: 1; }
+.screen figcaption { padding: 0.8rem var(--gutter) 0; font-size: 0.95rem; }
+.picker { margin: 0.5rem 0 0; padding: 0; border: 0; }
+.picker legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
+.picker label { position: relative; display: inline-flex; margin-right: 1.4rem; cursor: pointer; }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker span { padding: 0.55rem 0 0.4rem; border-bottom: 2.5px solid transparent; font-size: 1.15rem; }
+.picker label:hover span { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.picker input:checked + span { border-color: currentColor; font-weight: 650; }
+.picker input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .weather { grid-template-columns: minmax(0, 1fr); }
+  .text { order: 0; }
+  .screen { margin-inline: calc(var(--gutter) * -1); }
+  .screen img { border-radius: 0; }
+}

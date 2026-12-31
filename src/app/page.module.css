@@ -1,0 +1,5 @@
+.role { font-size: clamp(1.3rem, 1.85vw, 1.7rem); font-weight: 560; line-height: 1.25; letter-spacing: -0.012em; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.social { display: flex; gap: 1.5rem; margin-top: 0.75rem; }
+.social a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-weight: 600; text-underline-offset: 0.3em; }
+.work { scroll-margin-top: 0; }

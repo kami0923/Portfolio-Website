@@ -1,61 +1,35 @@
-# Kamran Ahmed — Portfolio
+# Kamran Ahmed, portfolio
 
-A React + Vite portfolio built from Kamran Ahmed's .NET and MERN stack CVs.
+A Next.js site with one page of selected work, a searchable list of all 16 projects and a page for each one.
 
-## Run locally
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run lint
+npm run typecheck
 ```
 
-## Build for production
+## Change the content
 
-```bash
-npm run build
-```
+| What | Where |
+|---|---|
+| Name, links, journey, skills | `src/content/profile.ts` |
+| Projects, statuses, links, screenshots | `src/content/projects.ts` |
+| Images | `src/assets/` |
+| Colours and type | the top of `src/app/globals.css` |
 
-Output goes to `dist/`.
+Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A project with a real screenshot uses `cover`. One without uses `coverText`, which sets words large instead of inventing a screen.
 
-## Deploy — GitHub Pages
+## How the hero works
 
-1. Create a new **public** repo on GitHub, e.g. `kamran-portfolio`.
-2. In this project folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/kamran-portfolio.git
-   git push -u origin main
-   ```
-3. Install the deploy helper and add deploy scripts:
-   ```bash
-   npm install --save-dev gh-pages
-   ```
-   In `package.json`, add:
-   ```json
-   "homepage": "https://<your-username>.github.io/kamran-portfolio",
-   "scripts": {
-     "predeploy": "npm run build",
-     "deploy": "gh-pages -d dist"
-   }
-   ```
-4. Deploy:
-   ```bash
-   npm run deploy
-   ```
-5. On GitHub: **Settings → Pages → Source → `gh-pages` branch**. Your site goes live at the `homepage` URL in a minute or two.
+Each dot is one entry from a project's `facts`. `src/lib/field.ts` places them, `src/lib/search.ts` is the keyword search shared with the Work page, and two components draw them:
 
-## Deploy — Vercel (recommended, since your other projects already live there)
+- `FieldStill` is an SVG in the first HTML. It stays for reduced motion, data saver, low-power devices and browsers without WebGL.
+- `Field3D` is the Three.js scene. It loads once the page is idle and pauses when it is off screen.
 
-1. Push the repo to GitHub (steps 1–2 above).
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
-3. Framework preset: **Vite**. Build command `npm run build`, output directory `dist` (Vercel usually detects this automatically).
-4. Click **Deploy** — you'll get a live `.vercel.app` URL, and it auto-redeploys on every push to `main`.
+## Deploy
 
-## Customizing
-
-- All personal content (bio, projects, skills, education) lives in `src/data.js` — edit there rather than in the components.
-- Colors, fonts, and spacing are defined as CSS variables at the top of `src/index.css`.
-- Add project screenshots by dropping images into `public/` and referencing them in `src/data.js` + `Projects.jsx`.
+Vercel builds it with no environment variables. `vercel.json` sets the framework to Next.js, because the Vercel project was first created for Vite.

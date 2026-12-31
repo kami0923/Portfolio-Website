@@ -1,0 +1,13 @@
+.status { display: inline-flex; align-items: baseline; gap: 0.55rem; }
+.status b { font-weight: 600; }
+/* The mark repeats the word: full, half, dashed or outlined. */
+.status i {
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.status[data-status="Completed"] i { background: currentColor; }
+.status[data-status="Ongoing"] i { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.status[data-status="Experimental"] i { border-style: dashed; }
