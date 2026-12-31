@@ -5,7 +5,6 @@ import { Status } from "../Status";
 import styles from "./More.module.css";
 
 const apps = [
-  "allama-iqbal-school",
   "shopping-cart",
   "to-do",
   "hoorains-collection",

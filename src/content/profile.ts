@@ -24,10 +24,10 @@ export const journey = [
     slugs: ["huffman-encoder"],
   },
   {
-    when: "2026, April to June",
-    title: "Full-stack MERN",
-    text: "A school website with a server, a database, logins and an admin panel, followed by React apps.",
-    slugs: ["allama-iqbal-school", "currency-converter", "hoorains-collection"],
+    when: "2026, June",
+    title: "React",
+    text: "A currency converter built around a custom hook, then a partner programme website in TypeScript.",
+    slugs: ["currency-converter", "hoorains-collection"],
   },
   {
     when: "2026, October",

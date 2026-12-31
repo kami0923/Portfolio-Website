@@ -8,7 +8,6 @@ import mcBold from "@/assets/mc-d-bold.webp";
 import mcOrders from "@/assets/mc-orders.webp";
 import mcOverview from "@/assets/mc-overview.webp";
 import mcSite from "@/assets/mc-site.webp";
-import schoolSite from "@/assets/school-site.webp";
 import sfsb from "@/assets/sfsb.webp";
 import signup from "@/assets/signup.webp";
 import skyNight from "@/assets/sky-night.webp";
@@ -359,25 +358,6 @@ export const projects: Project[] = [
     code: `${gh}/ecommerce-site`,
     color: { bg: "#e9e2d6", fg: "#10151c" },
     cover: { src: hoorains, alt: "Home page of Hoorain's Collection with clothing photographs", caption: "The home page." },
-  },
-  {
-    slug: "allama-iqbal-school",
-    name: "Allama Iqbal Public Model School",
-    kind: "School website and portal",
-    status: "Ongoing",
-    statusNote: "online, with a redesign on the way",
-    summary: "A school website with online admissions, a student portal and an admin panel. It opens with a wooden writing board and two lines of Iqbal's prayer for children.",
-    tech: ["Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Nodemailer"],
-    facts: ["Online admission form with documents", "Student portal for applications", "Admin panel with replies", "MongoDB records behind an Express server", "Class picker with subjects and fees"],
-    highlights: [
-      { title: "Admissions from start to reply", text: "A family applies with documents, keeps an application ID, and reads the school's reply in the portal." },
-      { title: "A panel for the office", text: "Staff read applications and messages, answer them and open the uploaded files." },
-      { title: "Where SchoolWave began", text: "This single-school site came first. SchoolWave grew the idea into a platform for many schools." },
-    ],
-    live: "https://allama-iqbal-school.vercel.app",
-    codeNote: "The code is private.",
-    color: { bg: "#0f3d2e", fg: "#ffffff" },
-    cover: { src: schoolSite, alt: "School home page with a wooden writing board showing two lines of Urdu verse", caption: "The redesigned home page." },
   },
   {
     slug: "sfsb-group",

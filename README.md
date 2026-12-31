@@ -1,6 +1,6 @@
 # Kamran Ahmed, portfolio
 
-A Next.js site with one page of selected work, a searchable list of all 16 projects and a page for each one.
+A Next.js site with one page of selected work, a searchable list of every project and a page for each one.
 
 ## Run it
 
