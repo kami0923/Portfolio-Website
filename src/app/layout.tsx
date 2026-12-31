@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const onest = Onest({ subsets: ["latin"], variable: "--font-sans" });
+const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#21343b" };
+export const viewport: Viewport = { themeColor: "#0c3429" };
 
 const person = {
   "@context": "https://schema.org",
@@ -32,14 +33,12 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={onest.variable}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
-        <div className="page">
-          <main id="main" tabIndex={-1}>{children}</main>
-          <Footer />
-        </div>
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}

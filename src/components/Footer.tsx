@@ -4,7 +4,7 @@ import styles from "./Footer.module.css";
 
 export function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`wrap ${styles.footer}`}>
       <p>{profile.name}, {profile.location}</p>
       <nav aria-label="Footer">
         <Link href="/work">All projects</Link>

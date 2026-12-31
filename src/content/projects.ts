@@ -1,10 +1,13 @@
 import type { StaticImageData } from "next/image";
+import type { ShapeName } from "@/lib/shapes";
 import cart from "@/assets/cart.webp";
 import cartPhone from "@/assets/cart-phone.webp";
 import currency from "@/assets/currency.webp";
 import hoorains from "@/assets/hoorains.webp";
 import mcAtelier from "@/assets/mc-d-atelier.webp";
 import mcBold from "@/assets/mc-d-bold.webp";
+import mcHeritage from "@/assets/mc-d-heritage.webp";
+import mcPhone from "@/assets/mc-m-dash.webp";
 import mcOrders from "@/assets/mc-orders.webp";
 import mcOverview from "@/assets/mc-overview.webp";
 import mcSite from "@/assets/mc-site.webp";
@@ -17,6 +20,8 @@ import skySunny from "@/assets/sky-sunny.webp";
 import swAccounts from "@/assets/sw-accounts.webp";
 import swDashboard from "@/assets/sw-dashboard.webp";
 import swLesson from "@/assets/sw-lesson-plan-urdu.webp";
+import swParent from "@/assets/sw-parent-results.webp";
+import swResult from "@/assets/sw-result-card.webp";
 import swSite from "@/assets/sw-site.webp";
 import swTimetable from "@/assets/sw-timetable-built.webp";
 import todo from "@/assets/todo.webp";
@@ -46,8 +51,8 @@ export type Project = {
   liveNote?: string;
   code?: string;
   codeNote?: string;
-  /** The soft light behind the project. */
-  tint: string;
+  /** Set on the main projects: what the dots gather into beside it. */
+  shape?: ShapeName;
   cover?: Shot;
   /** Used when there is no real screenshot. */
   coverText?: string[];
@@ -61,6 +66,7 @@ export const projects: Project[] = [
     slug: "schoolwave",
     name: "SchoolWave",
     kind: "School management platform",
+    shape: "timetable",
     status: "Ongoing",
     statusNote: "live and still growing",
     summary:
@@ -99,7 +105,6 @@ export const projects: Project[] = [
     ],
     live: "https://schoolwave-gold.vercel.app",
     codeNote: "The code is private.",
-    tint: "#12909c",
     cover: {
       src: swDashboard,
       alt: "SchoolWave dashboard with absent students, overdue fees and key figures for a sample school",
@@ -110,12 +115,15 @@ export const projects: Project[] = [
       { src: swAccounts, alt: "Fee collection by class", caption: "Fees billed, received and overdue, by class." },
       { src: swTimetable, alt: "Generated weekly timetable for one class", caption: "A generated timetable: all 71 lessons fit without a clash." },
       { src: swLesson, alt: "Lesson plan written in English and Urdu", caption: "A lesson plan draft in English and Urdu." },
+      { src: swResult, alt: "Result card with marks, percentage and grade for each subject", caption: "A result card for an invented student." },
+      { src: swParent, alt: "The parent app showing one child's exam results", caption: "The parent app, with the same results.", phone: true },
     ],
   },
   {
     slug: "knowledgebase-api",
     name: "KnowledgeBaseAPI",
     kind: "AI engineering, .NET Web API",
+    shape: "knowledge",
     status: "Ongoing",
     statusNote: "the question API works, the client is partly built",
     summary:
@@ -160,13 +168,13 @@ export const projects: Project[] = [
     ],
     liveNote: "It runs locally and is not deployed.",
     code: `${gh}/KnowledgeBasedApi`,
-    tint: "#6a66ee",
     coverText: ["Ask your documents.", "See the sources."],
   },
   {
     slug: "meridian-commerce",
     name: "Meridian Commerce",
     kind: "Multi-store commerce platform",
+    shape: "bag",
     status: "Ongoing",
     statusNote: "live and still growing",
     summary:
@@ -204,7 +212,6 @@ export const projects: Project[] = [
     ],
     live: "https://meridian-store-nine.vercel.app",
     codeNote: "The code is private.",
-    tint: "#3f7ae0",
     cover: {
       src: mcOverview,
       alt: "Meridian Commerce dashboard with sales by day and orders that need attention",
@@ -215,12 +222,15 @@ export const projects: Project[] = [
       { src: mcOrders, alt: "Order list with search and status filter", caption: "Every order on one page." },
       { src: mcAtelier, alt: "Clothing store in the Editorial Atelier design", caption: "Editorial Atelier, one of the eleven designs." },
       { src: mcBold, alt: "Cosmetics store in the Bold Commerce design", caption: "Bold Commerce, for a cosmetics shop." },
+      { src: mcHeritage, alt: "Jewellery store with warm browns and italic type", caption: "A jewellery store in warm browns and italics." },
+      { src: mcPhone, alt: "The merchant dashboard on a phone", caption: "The dashboard in the phone app.", phone: true },
     ],
   },
   {
     slug: "tasksync",
     name: "TaskSync",
     kind: "Team task manager",
+    shape: "board",
     status: "Ongoing",
     statusNote: "being built for the Zynvex Solutions internship",
     summary:
@@ -253,13 +263,13 @@ export const projects: Project[] = [
     limits: ["Planned: a profile page.", "Planned: automated tests.", "Planned: a live deployment."],
     liveNote: "Not deployed yet.",
     code: `${gh}/tasksync`,
-    tint: "#c4668f",
     coverText: ["To Do", "Doing", "Done"],
   },
   {
     slug: "clinic-appointments",
     name: "Clinic appointments",
     kind: "Booking system, .NET Web API and React",
+    shape: "clock",
     status: "Ongoing",
     statusNote: "booking is built, reminders are unfinished",
     summary:
@@ -299,13 +309,13 @@ export const projects: Project[] = [
     ],
     liveNote: "There is no public version to open yet.",
     code: `${gh}/AppointmentSystem`,
-    tint: "#2f9d9a",
     coverText: ["Pick a time", "Confirm", "Come in"],
   },
   {
     slug: "weather-app",
     name: "Weather App",
     kind: "Live forecast",
+    shape: "weather",
     status: "Learning project",
     summary:
       "The sky is the interface. Conditions, cloud, wind and local sunrise set the scene, so choosing another city changes the whole page.",
@@ -326,7 +336,6 @@ export const projects: Project[] = [
     ],
     live: "https://js-projects-roan-gamma.vercel.app",
     code: `${gh}/JS-Projects/tree/main/API%20Integration`,
-    tint: "#5f93c4",
     cover: { src: skySunny, alt: "Weather App showing a clear, sunny sky", caption: "Clear sky, shown with test data." },
     gallery: [
       { src: skyRain, alt: "Weather App showing heavy rain", caption: "Heavy rain, shown with test data." },
@@ -349,7 +358,6 @@ export const projects: Project[] = [
     ],
     liveNote: "Not deployed yet.",
     code: `${gh}/JS-Projects/tree/main/Shoping%20Cart`,
-    tint: "#5f78d6",
     cover: { src: cart, alt: "Lamp shop with three lit lamps and a cart totalling $179.97", caption: "Three lamps in the cart, three lamps lit." },
     gallery: [{ src: cartPhone, alt: "The lamp shop on a phone", caption: "On a phone.", phone: true }],
   },
@@ -368,7 +376,6 @@ export const projects: Project[] = [
     ],
     liveNote: "Not deployed yet.",
     code: `${gh}/JS-Projects/tree/main/To%20Do%20List`,
-    tint: "#a0484f",
     cover: { src: todo, alt: "To-do list with a large date partly filled with colour", caption: "One of five tasks done, so one fifth of the date is filled." },
     gallery: [{ src: todoPhone, alt: "The to-do list on a phone", caption: "On a phone.", phone: true }],
   },
@@ -386,7 +393,6 @@ export const projects: Project[] = [
     ],
     live: "https://currency-converter-react-lime.vercel.app",
     code: `${gh}/Currency-Converter-React`,
-    tint: "#2f8f68",
     cover: { src: currency, alt: "Currency converter showing 100 US dollars in Pakistani rupees", caption: "Dollars to rupees." },
   },
   {
@@ -403,7 +409,6 @@ export const projects: Project[] = [
     ],
     live: "https://ecommerce-site-tawny-mu.vercel.app",
     code: `${gh}/ecommerce-site`,
-    tint: "#b98a4e",
     cover: { src: hoorains, alt: "Home page of Hoorain's Collection with clothing photographs", caption: "The home page." },
   },
   {
@@ -421,7 +426,6 @@ export const projects: Project[] = [
     ],
     live: "https://premium-prototype.vercel.app",
     code: `${gh}/Premium-Prototype`,
-    tint: "#3f9a86",
     cover: { src: sfsb, alt: "SFSB Group home page about visas for Germany", caption: "The home page, marked as a prototype." },
   },
   {
@@ -438,7 +442,6 @@ export const projects: Project[] = [
     ],
     live: "https://frontend-tau-three-63.vercel.app",
     code: `${gh}/Frontend`,
-    tint: "#cc5a3c",
     cover: { src: signup, alt: "Signup form beside an illustration of a blue door opening", caption: "Six of nine fields filled in." },
   },
   {
@@ -455,7 +458,6 @@ export const projects: Project[] = [
     ],
     liveNote: "It is an API with no interface.",
     code: `${gh}/express-digi-correct`,
-    tint: "#c79a45",
     coverText: ["POST /teas", "GET /teas", "GET /teas/:id", "PUT /teas/:id", "DELETE /teas/:id"],
   },
   {
@@ -475,7 +477,6 @@ export const projects: Project[] = [
     liveNote: "It runs from the command line.",
     code: "https://github.com/striderr1o1/huffman-encoder",
     codeNote: "The repository belongs to a teammate.",
-    tint: "#7487d8",
     coverText: ["a 00", "d 01", "space 10", "c 110", "b 111"],
   },
   {
@@ -490,10 +491,11 @@ export const projects: Project[] = [
     limits: ["Only the admin choice is connected. The customer and vendor choices are not."],
     liveNote: "It runs in a console.",
     code: `${gh}/OopProject`,
-    tint: "#7d9468",
     coverText: ["Admin", "Customer", "Vendor"],
   },
 ];
+
+export const mainProjects = projects.filter((p) => p.shape);
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 

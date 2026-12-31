@@ -1,9 +1,3 @@
-.photo { display: none; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
-.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.halves > [data-size="wide"] { grid-column: 1 / -1; }
-.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-@media (max-width: 1240px) { .thirds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 800px) { .halves { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .thirds { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 1000px) { .photo { display: block; width: 100%; height: 17rem; margin-bottom: 1.1rem; border-radius: var(--radius); object-fit: cover; object-position: 50% 14%; } }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 1050px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .tiles { grid-template-columns: minmax(0, 1fr); } }

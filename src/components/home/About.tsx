@@ -5,7 +5,7 @@ import styles from "./About.module.css";
 
 export function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
+    <section id="about" className="wrap section" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div className={styles.grid}>
         <div className="panel">

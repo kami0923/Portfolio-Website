@@ -1,2 +1,2 @@
 .image { width: 100%; border-radius: 10px; }
-.words { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 9; padding: 1.25rem 1.4rem; border-radius: 10px; background: linear-gradient(155deg, color-mix(in oklab, var(--tint) 34%, #243a41), #294047 80%); font-size: 1.5rem; font-weight: 640; line-height: 1.25; letter-spacing: -0.02em; }
+.words { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 9; padding: 1.25rem 1.4rem; border-radius: 10px; background: var(--lift); color: var(--accent); font-family: var(--font-display), sans-serif; font-size: 1.6rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }

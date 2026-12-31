@@ -1,12 +1,13 @@
 import { profile } from "@/content/profile";
 import { ContactForm } from "../ContactForm";
 import { OutIcon } from "../icons";
+import { Stage } from "../Stage";
 import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className={`section panel ${styles.contact}`} aria-labelledby="contact-title">
-      <div>
+    <section id="contact" className={`wrap section ${styles.contact}`} aria-labelledby="contact-title">
+      <div className={styles.words}>
         <h2 id="contact-title">Hire me, or build something with me</h2>
         <p>
           I am open to full-stack, back-end and React roles, remote or in Islamabad, and to
@@ -18,7 +19,8 @@ export function Contact() {
           <li><a href={profile.github}>GitHub <OutIcon /></a></li>
         </ul>
       </div>
-      <ContactForm />
+      <Stage name="plane" className={styles.stage} />
+      <div className={styles.form}><ContactForm /></div>
     </section>
   );
 }

@@ -22,20 +22,20 @@ npm run typecheck
 | Images | `src/assets/` |
 | Colours and type | the top of `src/app/globals.css` |
 
-Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A project with a real screenshot uses `cover`. One without uses `coverText`, which sets words large instead of inventing a screen.
+Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A project with a real screenshot uses `cover`. One without uses `coverText`, which sets words large instead of inventing a screen. A project with a `shape` is a main project and gets a full chapter on the home page.
 
 ## How the look works
 
-On wide screens the photo, name and menu stay in a panel on the left (`Header.tsx`) and the page scrolls beside it. On small screens the panel becomes a bar. Content sits on one surface, `.panel`. The colours are tokens at the top of `globals.css`: slate backgrounds, teal for actions, amber for project status.
+Deep green backgrounds, one accent for each main project (`--lime`, `--blossom` or `--aqua`), and one filled panel for its lessons. The tokens are at the top of `globals.css`. `Chapter.tsx` draws a main project, `AppTile.tsx` a smaller one, and `Story.tsx` the integrations, problems and lessons on both the home page and the project page. `src/assets/portrait-cut.webp` is the original photo with its background removed and nothing repainted.
 
-`ProjectTile.tsx` draws every project on the home page. Its short lists come from `built` and `lessons` in `learning.ts`; the project page uses the longer fields. `src/assets/portrait.webp` is a plain crop of the original photo.
+## How the 3D works
 
-## How the map of dots works
+`src/lib/scene.ts` is one Three.js cloud of dots on a canvas behind the text. Any element with `data-stage` is a place where the dots gather:
 
-Each dot is one entry from a project's `facts`. `src/lib/field.ts` places them, `src/lib/search.ts` is the keyword search shared with the Work page, and two components draw them:
+- `orbits` circles the photo. Each orbit is a project and each bead is one of its `facts` (`src/lib/orbits.ts`). A transparent copy of the photo hides the beads that pass behind it.
+- The other names are shapes from `src/lib/shapes.ts`, one for each main project.
 
-- `FieldStill` is an SVG in the first HTML. It stays for reduced motion, data saver, low-power devices and browsers without WebGL.
-- `Field3D` is the Three.js scene. It loads once the page is idle and pauses when it is off screen.
+The scene loads once the page is idle and stops drawing when no stage is in view. For reduced motion, data saver, low-power devices and browsers without WebGL, each stage keeps the still SVG that came with the page.
 
 ## Deploy
 
