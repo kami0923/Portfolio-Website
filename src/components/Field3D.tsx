@@ -5,12 +5,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "rea
 import * as THREE from "three";
 import { CAMERA, field, hubs } from "@/lib/field";
 
-const HAZE = new THREE.Color("#aebbd0");
-const HUB = new THREE.Color("#7f8ea8");
-const COBALT = new THREE.Color("#2b3ff2");
-const THREAD = new THREE.Color("#c3ccda");
-const LINK = new THREE.Color("#7c89f7");
-const MIST = new THREE.Color("#e8ecef");
+const HAZE = new THREE.Color("#7079b4");
+const HUB = new THREE.Color("#b4bdf0");
+const LIT = new THREE.Color("#ffd3a6");
+const THREAD = new THREE.Color("#333a70");
+const LINK = new THREE.Color("#d98f78");
+const DIM = new THREE.Color("#1c2250");
 
 export type Pointer = { x: number; y: number; inside: boolean };
 
@@ -42,7 +42,7 @@ function Scene({ lit, pointer, onHover, onReady }: SceneProps) {
 
   const sim = useRef<Simulation | null>(null);
 
-  // Matching facts leave for an arc around the head, still tied to their project.
+  // Matching facts leave for an arc around the disc, still tied to their project.
   const targets = useMemo(() => {
     // Left to right by project, so threads do not cross the face.
     const ordered = [...lit]
@@ -55,8 +55,8 @@ function Scene({ lit, pointer, onHover, onReady }: SceneProps) {
       const ring = n % 2;
       const t = ordered.length === 1 ? 0.2 : n / (ordered.length - 1);
       const angle = Math.PI * (1.12 - 1.24 * t);
-      const radius = 0.5 + ring * 0.13;
-      return new THREE.Vector3(Math.cos(angle) * radius, 0.3 + Math.sin(angle) * radius * 0.92, 0.35);
+      const radius = 0.75 + ring * 0.12;
+      return new THREE.Vector3(Math.cos(angle) * radius, -0.03 + Math.sin(angle) * radius, 0);
     });
   }, [lit, aspect]);
 
@@ -73,11 +73,11 @@ function Scene({ lit, pointer, onHover, onReady }: SceneProps) {
   useLayoutEffect(() => {
     const m = mesh.current;
     if (!m) return;
-    field.forEach((p, i) => m.setColorAt(i, lit.has(i) ? COBALT : p.fact < 0 ? HUB : HAZE));
+    field.forEach((p, i) => m.setColorAt(i, lit.has(i) ? LIT : p.fact < 0 ? HUB : HAZE));
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
     const color = lines.geometry.getAttribute("color") as THREE.BufferAttribute;
     lines.facts.forEach((i, n) => {
-      const c = lit.has(i) ? LINK : lit.size ? MIST : THREAD;
+      const c = lit.has(i) ? LINK : lit.size ? DIM : THREAD;
       color.setXYZ(n * 2, c.r, c.g, c.b);
       color.setXYZ(n * 2 + 1, c.r, c.g, c.b);
     });

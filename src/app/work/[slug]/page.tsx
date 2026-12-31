@@ -6,6 +6,7 @@ import { Cover } from "@/components/Cover";
 import { Pipeline } from "@/components/Pipeline";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Status } from "@/components/Status";
+import { learning } from "@/content/learning";
 import { bySlug, projects } from "@/content/projects";
 import styles from "../work.module.css";
 
@@ -25,10 +26,11 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) notFound();
+  const { learned, integrated, wentThrough } = learning[slug];
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
 
   return (
-    <article className={styles.project}>
+    <article className={styles.project} style={{ "--tint": p.tint } as React.CSSProperties}>
       <header>
         <h1>{p.name}</h1>
         <p className={styles.kind}>{p.kind}</p>
@@ -40,7 +42,7 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <figure className={styles.cover}>
-        <Cover project={p} sizes="96vw" preload />
+        <Cover project={p} sizes="(max-width: 1440px) 92vw, 1312px" preload />
         {p.cover && <figcaption>{p.cover.caption}</figcaption>}
         {slug === "huffman-encoder" && (
           <figcaption>Codes for the readme&apos;s example, “aaaa bb c ddddd”. Common characters get two bits, rare ones three.</figcaption>
@@ -48,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
       </figure>
 
       {slug === "knowledgebase-api" && (
-        <section className={styles.night} aria-labelledby="pipeline-title">
+        <section className={`panel rise ${styles.pipeline}`} aria-labelledby="pipeline-title">
           <h2 id="pipeline-title">From a file to an answer</h2>
           <Pipeline />
         </section>
@@ -64,8 +66,6 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </section>
         <aside aria-label="Project facts">
-          <h2>Built with</h2>
-          <ul>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
           <h2>In the project</h2>
           <ul>{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           {p.limits && (
@@ -76,6 +76,36 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </aside>
       </div>
+
+      <section className={`panel rise ${styles.learning}`} aria-labelledby="learning-title">
+        <h2 id="learning-title">What this project taught me</h2>
+        <div className={styles.learningGrid}>
+          <div>
+            <h3>What I learned</h3>
+            <ul className={styles.learned}>{learned.map((l) => <li key={l}>{l}</li>)}</ul>
+          </div>
+          <div>
+            <h3>What I went through</h3>
+            <dl>
+              {wentThrough.map((w) => (
+                <div key={w.title}><dt>{w.title}</dt><dd>{w.text}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>What I integrated</h3>
+            <dl>
+              {integrated.map((x) => (
+                <div key={x.name}><dt>{x.name}</dt><dd>{x.purpose}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>Tools I used</h3>
+            <ul className={styles.tools}>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </div>
+      </section>
 
       {p.gallery && (
         <section className={styles.gallery} aria-label="Screenshots">

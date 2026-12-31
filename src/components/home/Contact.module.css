@@ -1,6 +1,9 @@
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 8vw, 8rem); padding: var(--space) var(--gutter); background: var(--cobalt); color: #fff; }
+/* The sun from the top of the page, met again at the end. */
+.wrap { padding: var(--space) var(--gutter) clamp(1rem, 2vw, 2rem); }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); padding: clamp(1.75rem, 5vw, 5rem); border-radius: var(--radius-panel); background: var(--sunset); color: var(--on-accent); }
 .contact :global(.text) { max-width: 30em; margin: 1.5rem 0 2rem; }
 .contact ul { display: grid; gap: 0.25rem; justify-items: start; }
-.contact li a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: clamp(1.05rem, 1.6vw, 1.35rem); font-weight: 600; text-underline-offset: 0.3em; overflow-wrap: anywhere; }
-.contact :focus-visible { outline-color: #fff; }
+.contact li a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+.contact :focus-visible { outline-color: var(--on-accent); }
+.contact ::selection { background: var(--on-accent); color: #fff; }
 @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }

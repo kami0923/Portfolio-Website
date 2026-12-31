@@ -97,11 +97,15 @@ export function Hero({ children }: { children: ReactNode }) {
       }}
       data-pointing={tip ? true : undefined}
     >
-      <h1 className={styles.name}>
-        <span>Kamran</span> <span>Ahmed</span>
-      </h1>
+      <div className={styles.intro}>
+        <h1 className={styles.name}>
+          <span>Kamran</span> <span>Ahmed</span>
+        </h1>
+        {children}
+      </div>
 
       <div className={styles.stage}>
+        <div className={styles.sun} aria-hidden="true" />
         <FieldStill lit={lit} hidden={ready} />
         {use3D && (
           <div className={styles.canvas} data-ready={ready || undefined}>
@@ -116,9 +120,9 @@ export function Hero({ children }: { children: ReactNode }) {
         )}
         <Image
           src={portrait}
-          alt="Kamran Ahmed, with dark hair and a beard, wearing a pale pink shirt and a backpack over one shoulder"
+          alt="Painted portrait of Kamran Ahmed, with dark hair and a beard, in front of a setting sun"
           className={styles.portrait}
-          sizes="(max-width: 820px) 80vw, 42vw"
+          sizes="(max-width: 900px) 84vw, 44vw"
           preload
           draggable={false}
         />
@@ -129,8 +133,6 @@ export function Hero({ children }: { children: ReactNode }) {
           </div>
         )}
       </div>
-
-      <div className={styles.intro}>{children}</div>
 
       <div className={styles.finder}>
         <form role="search" onSubmit={(e) => {
@@ -165,36 +167,34 @@ export function Hero({ children }: { children: ReactNode }) {
             </li>
           ))}
         </ul>
-        <div className={styles.results}>
-          <p id="finder-note" role="status">
-            {!term
-              ? `Each dot is one fact about a project, ${factCount} in all. Search to pull out the ones that match.`
-              : matches.length === 0
-                ? "No project mentions that. Try a technology, such as MongoDB."
-                : matches.length === 1
-                  ? "1 project matches."
-                  : `${matches.length} projects match.`}
-          </p>
-          {matches.length > 0 && (
-            <ul>
-              {matches.slice(0, SHOWN).map((m) => (
-                <li key={m.project.slug}>
-                  <Link href={`/work/${m.project.slug}`}>
-                    <strong>{m.project.name}</strong>
-                    <span>{m.reason}</span>
-                  </Link>
-                </li>
-              ))}
-              {matches.length > SHOWN && (
-                <li>
-                  <Link href={`/work?q=${encodeURIComponent(term)}`} className={styles.more}>
-                    See all {matches.length}
-                  </Link>
-                </li>
-              )}
-            </ul>
-          )}
-        </div>
+        <p className={styles.note} id="finder-note" role="status">
+          {!term
+            ? `Each dot is one fact about a project, ${factCount} in all. Search to pull out the ones that match.`
+            : matches.length === 0
+              ? "No project mentions that. Try a technology, such as MongoDB."
+              : matches.length === 1
+                ? "1 project matches."
+                : `${matches.length} projects match.`}
+        </p>
+        {matches.length > 0 && (
+          <ul className={styles.results}>
+            {matches.slice(0, SHOWN).map((m) => (
+              <li key={m.project.slug}>
+                <Link href={`/work/${m.project.slug}`}>
+                  <strong>{m.project.name}</strong>
+                  <span>{m.reason}</span>
+                </Link>
+              </li>
+            ))}
+            {matches.length > SHOWN && (
+              <li>
+                <Link href={`/work?q=${encodeURIComponent(term)}`} className={styles.more}>
+                  See all {matches.length}
+                </Link>
+              </li>
+            )}
+          </ul>
+        )}
       </div>
     </section>
   );

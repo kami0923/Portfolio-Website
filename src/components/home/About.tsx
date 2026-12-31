@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import photo from "@/assets/about.webp";
 import { journey, skills } from "@/content/profile";
 import { getProject } from "@/content/projects";
 import styles from "./About.module.css";
@@ -9,7 +7,6 @@ export function About() {
   return (
     <section id="about" className={styles.about} aria-labelledby="about-title">
       <div className={styles.lead}>
-        <Image src={photo} alt="Kamran Ahmed outdoors on a green street" sizes="(max-width: 700px) 92vw, 34vw" />
         <div>
           <h2 id="about-title">Two stacks, one way of building</h2>
           <div className={`text ${styles.prose}`}>
@@ -29,20 +26,20 @@ export function About() {
               sources. Next on my list are Docker, Azure and AWS, and a dedicated vector database.
             </p>
           </div>
-          <dl className={styles.facts}>
-            <div><dt>Degree</dt><dd>BS Computer Science, since 2024</dd></div>
-            <div><dt>Based in</dt><dd>Islamabad, Pakistan</dd></div>
-            <div><dt>English</dt><dd>IELTS 6.5</dd></div>
-            <div><dt>German</dt><dd>A1 to B1</dd></div>
-          </dl>
         </div>
+        <dl className={styles.facts}>
+          <div><dt>Degree</dt><dd>BS Computer Science, since 2024</dd></div>
+          <div><dt>Based in</dt><dd>Islamabad, Pakistan</dd></div>
+          <div><dt>English</dt><dd>IELTS 6.5</dd></div>
+          <div><dt>German</dt><dd>A1 to B1</dd></div>
+        </dl>
       </div>
 
       <div className={styles.columns}>
         <div>
           <h2>How I got here</h2>
           <p className={styles.note}>Dated by when each repository was created.</p>
-          <ol className={styles.journey}>
+          <ol className={`rise ${styles.journey}`}>
             {journey.map((j) => (
               <li key={j.when}>
                 <p className={styles.when}>{j.when}</p>
@@ -62,7 +59,7 @@ export function About() {
         <div>
           <h2>What I work with</h2>
           <p className={styles.note}>Each link shows the projects that use it.</p>
-          <dl className={styles.skills}>
+          <dl className={`rise ${styles.skills}`}>
             {skills.map((s) => (
               <div key={s.group}>
                 <dt>{s.group}</dt>

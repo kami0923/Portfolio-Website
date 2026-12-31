@@ -31,7 +31,7 @@ export function FieldStill({ lit, hidden }: { lit: Set<number>; hidden: boolean 
               d={`M${px(p.x)} ${px(-p.y)}h0.001`}
               style={
                 {
-                  strokeWidth: size,
+                  "--size": size,
                   "--dx": `${((i * 37) % 60) - 30}px`,
                   "--dy": `${((i * 53) % 90) - 45}px`,
                 } as React.CSSProperties

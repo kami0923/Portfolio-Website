@@ -30,13 +30,14 @@ export default function Home() {
           <a href={profile.github}>GitHub <OutIcon /></a>
         </p>
       </Hero>
-      <section id="work" aria-label="Selected work" className={styles.work}>
+      <section id="work" aria-labelledby="work-title" className={styles.work}>
+        <h2 id="work-title">Selected work</h2>
         <SchoolWave />
         <KnowledgeBase />
         <Meridian />
         <TaskSync />
         <Weather>
-          <h2>{weather.name}</h2>
+          <h3>{weather.name}</h3>
           <Status project={weather} />
           <p className="text">{weather.summary}</p>
           <ProjectLinks project={weather} details />

@@ -1,11 +1,12 @@
 .footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding: 2rem var(--gutter);
-  background: var(--night);
-  color: var(--mist);
+  padding: 2.25rem var(--gutter);
+  color: var(--text);
 }
 .footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
-.footer a { padding-block: 0.4rem; text-underline-offset: 0.25em; }
+.footer a { padding-block: 0.4rem; text-underline-offset: 0.25em; text-decoration-color: var(--field); }
+.footer a:hover { color: var(--accent); }

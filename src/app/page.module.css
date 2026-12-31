@@ -1,5 +1,6 @@
-.role { font-size: clamp(1.3rem, 1.85vw, 1.7rem); font-weight: 560; line-height: 1.25; letter-spacing: -0.012em; text-wrap: balance; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-.social { display: flex; gap: 1.5rem; margin-top: 0.75rem; }
-.social a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-weight: 600; text-underline-offset: 0.3em; }
-.work { scroll-margin-top: 0; }
+.role { max-width: 25rem; font-size: clamp(1.25rem, 1.65vw, 1.5rem); font-weight: 480; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+.social { display: flex; gap: 1.5rem; margin-top: 0.6rem; }
+.social a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-weight: 560; text-underline-offset: 0.3em; text-decoration-color: var(--field); }
+.work { display: grid; gap: clamp(1.25rem, 2.4vw, 2.25rem); padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) 0; }
+.work > h2 { margin-bottom: clamp(0.75rem, 1.6vw, 1.5rem); }

@@ -10,13 +10,13 @@ import storm from "@/assets/sky-storm.webp";
 import sunny from "@/assets/sky-sunny.webp";
 import styles from "./Weather.module.css";
 
-const skies: { name: string; src: StaticImageData; bg: string; dark: boolean }[] = [
-  { name: "Sun", src: sunny, bg: "#f3dd9d", dark: false },
-  { name: "Cloud", src: cloudy, bg: "#b7c3cf", dark: false },
-  { name: "Rain", src: rain, bg: "#2f4254", dark: true },
-  { name: "Storm", src: storm, bg: "#1c2433", dark: true },
-  { name: "Snow", src: snow, bg: "#c9dbea", dark: false },
-  { name: "Night", src: night, bg: "#0c1740", dark: true },
+const skies: { name: string; src: StaticImageData; tint: string }[] = [
+  { name: "Sun", src: sunny, tint: "#d9a24a" },
+  { name: "Cloud", src: cloudy, tint: "#7d8ea6" },
+  { name: "Rain", src: rain, tint: "#3f6d8e" },
+  { name: "Storm", src: storm, tint: "#4a4f86" },
+  { name: "Snow", src: snow, tint: "#86a9cf" },
+  { name: "Night", src: night, tint: "#3446b8" },
 ];
 
 export function Weather({ children }: { children: ReactNode }) {
@@ -26,7 +26,10 @@ export function Weather({ children }: { children: ReactNode }) {
   const sky = skies[current];
 
   return (
-    <article className={styles.weather} style={{ background: sky.bg, color: sky.dark ? "#fff" : "#10151c" }}>
+    <article
+      className={`panel rise ${styles.weather}`}
+      style={{ "--tint": sky.tint } as React.CSSProperties}
+    >
       <div className={styles.text}>
         {children}
         <fieldset

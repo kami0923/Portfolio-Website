@@ -7,7 +7,7 @@ type Props = { project: Project; sizes: string; preload?: boolean; className?: s
 
 /** A real screenshot, or the project's own words set large. Never an invented screen. */
 export function Cover({ project, sizes, preload, className = "" }: Props) {
-  const { cover, coverText, color, slug } = project;
+  const { cover, coverText, tint, slug } = project;
   return (
     <ViewTransition name={`cover-${slug}`} share="cover" default="none">
       {cover ? (
@@ -23,7 +23,7 @@ export function Cover({ project, sizes, preload, className = "" }: Props) {
         <div
           className={`${styles.words} ${className}`}
           data-long={(coverText?.length ?? 0) > 3 || undefined}
-          style={{ background: color.bg, color: color.fg }}
+          style={{ "--tint": tint } as React.CSSProperties}
         >
           {coverText?.map((line) => <span key={line}>{line}</span>)}
         </div>

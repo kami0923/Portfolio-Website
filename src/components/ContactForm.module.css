@@ -1,10 +1,10 @@
-.form { display: grid; gap: 1.35rem; align-content: start; }
+.form { display: grid; gap: 1.35rem; align-content: start; color-scheme: light; }
 .form label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
-.form input, .form select, .form textarea { width: 100%; min-height: 52px; padding: 0.75rem 0.9rem; border: 2px solid transparent; border-radius: 10px; background: #fff; color: var(--ink); }
+.form input, .form select, .form textarea { width: 100%; min-height: 52px; padding: 0.75rem 1rem; border: 2px solid transparent; border-radius: 14px; background: #fff6f0; color: var(--on-accent); }
 .form textarea { resize: vertical; }
-.form [aria-invalid="true"] { border-color: #ffc94d; }
-.form :global(.button) { justify-self: start; background: #fff; border-color: #fff; color: #1a2bc4; }
-.form :global(.button):hover { background: #dfe3ff; border-color: #dfe3ff; }
-.error { margin-top: 0.4rem; color: #ffe08a; font-weight: 600; }
+.form [aria-invalid="true"] { border-color: #6d0b2c; }
+.form :global(.button) { justify-self: start; background: var(--on-accent); border-color: var(--on-accent); color: #fff6f0; }
+.form :global(.button):hover { background: #38214f; border-color: #38214f; }
+.error { margin-top: 0.4rem; color: #4a0620; font-weight: 650; }
 .status { max-width: 30rem; font-size: 0.98rem; }
 .status button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }

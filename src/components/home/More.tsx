@@ -5,29 +5,31 @@ import { Status } from "../Status";
 import styles from "./More.module.css";
 
 const apps = [
+  "clinic-appointments",
   "shopping-cart",
   "to-do",
   "hoorains-collection",
   "currency-converter",
   "sfsb-group",
-  "login-pages",
 ];
-const small = ["huffman-encoder", "tea-manager", "restaurant-system", "clinic-appointments"];
+const small = ["huffman-encoder", "login-pages", "tea-manager", "restaurant-system"];
 
 export function MoreWork() {
   return (
     <section className={styles.more} aria-labelledby="more-title">
-      <h2 id="more-title">Smaller builds</h2>
+      <h2 id="more-title">More builds</h2>
       <ul className={styles.grid}>
         {apps.map(getProject).map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} className="rise">
             <Link href={`/work/${p.slug}`}>
               <div className={styles.shot}>
-                <Cover project={p} sizes="(max-width: 700px) 92vw, 55vw" />
+                <Cover project={p} sizes="(max-width: 700px) 92vw, 40vw" />
               </div>
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <Status project={p} />
+              <div className={styles.words}>
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+                <Status project={p} />
+              </div>
             </Link>
           </li>
         ))}
@@ -35,7 +37,7 @@ export function MoreWork() {
 
       <div className={styles.foundations}>
         <h2>Foundations</h2>
-        <ul>
+        <ul className="rise">
           {small.map(getProject).map((p) => (
             <li key={p.slug}>
               <Link href={`/work/${p.slug}`}>

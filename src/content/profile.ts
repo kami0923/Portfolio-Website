@@ -32,8 +32,8 @@ export const journey = [
   {
     when: "2026, October",
     title: ".NET and AI engineering",
-    text: "KnowledgeBaseAPI: Clean Architecture in ASP.NET Core, then the retrieval pipeline step by step.",
-    slugs: ["knowledgebase-api"],
+    text: "A clinic booking system in clean layers, then KnowledgeBaseAPI and its retrieval pipeline, step by step.",
+    slugs: ["clinic-appointments", "knowledgebase-api"],
   },
   {
     when: "2026, November to now",

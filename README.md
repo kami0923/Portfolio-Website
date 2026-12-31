@@ -18,10 +18,15 @@ npm run typecheck
 |---|---|
 | Name, links, journey, skills | `src/content/profile.ts` |
 | Projects, statuses, links, screenshots | `src/content/projects.ts` |
+| What each project taught, integrations, hard parts | `src/content/learning.ts` |
 | Images | `src/assets/` |
 | Colours and type | the top of `src/app/globals.css` |
 
 Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A project with a real screenshot uses `cover`. One without uses `coverText`, which sets words large instead of inventing a screen.
+
+## How the look works
+
+The page background is one gradient, from night at the top to last light at the bottom. Content sits on the shared `.panel` surface, and each project only adds a `tint`, a soft light in one corner. `src/assets/portrait.webp` is a painted version of a real photo, made with AnimeGAN2 and relit to match the sun behind it.
 
 ## How the hero works
 

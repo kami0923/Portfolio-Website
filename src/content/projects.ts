@@ -46,7 +46,8 @@ export type Project = {
   liveNote?: string;
   code?: string;
   codeNote?: string;
-  color: { bg: string; fg: string };
+  /** The soft light behind the project. */
+  tint: string;
   cover?: Shot;
   /** Used when there is no real screenshot. */
   coverText?: string[];
@@ -98,7 +99,7 @@ export const projects: Project[] = [
     ],
     live: "https://schoolwave-gold.vercel.app",
     codeNote: "The code is private.",
-    color: { bg: "#05566a", fg: "#ffffff" },
+    tint: "#12909c",
     cover: {
       src: swDashboard,
       alt: "SchoolWave dashboard with absent students, overdue fees and key figures for a sample school",
@@ -159,7 +160,7 @@ export const projects: Project[] = [
     ],
     liveNote: "It runs locally and is not deployed.",
     code: `${gh}/KnowledgeBasedApi`,
-    color: { bg: "#0b1020", fg: "#e8ecef" },
+    tint: "#6a66ee",
     coverText: ["Ask your documents.", "See the sources."],
   },
   {
@@ -203,7 +204,7 @@ export const projects: Project[] = [
     ],
     live: "https://meridian-store-nine.vercel.app",
     codeNote: "The code is private.",
-    color: { bg: "#17355f", fg: "#ffffff" },
+    tint: "#3f7ae0",
     cover: {
       src: mcOverview,
       alt: "Meridian Commerce dashboard with sales by day and orders that need attention",
@@ -252,8 +253,54 @@ export const projects: Project[] = [
     limits: ["Planned: a profile page.", "Planned: automated tests.", "Planned: a live deployment."],
     liveNote: "Not deployed yet.",
     code: `${gh}/tasksync`,
-    color: { bg: "#d9b8b4", fg: "#10151c" },
+    tint: "#c4668f",
     coverText: ["To Do", "Doing", "Done"],
+  },
+  {
+    slug: "clinic-appointments",
+    name: "Clinic appointments",
+    kind: "Booking system, .NET Web API and React",
+    status: "Ongoing",
+    statusNote: "booking is built, reminders are unfinished",
+    summary:
+      "A booking system for a physiotherapy clinic. Patients pick a free time, therapists run their own week, and reception and admin see the whole day.",
+    tech: ["C#", "ASP.NET Core 9", "Entity Framework Core", "SQL Server", "SQLite", "React 19", "TypeScript", "Vite", "Docker"],
+    facts: [
+      "Online booking from live free slots",
+      "Transactions that stop double booking",
+      "Four roles with JWT login",
+      "Audit trail for every appointment",
+      "PDF confirmation slip",
+      "Rate limits on public booking",
+      "Clean Architecture for a clinic",
+    ],
+    highlights: [
+      {
+        title: "Free times are worked out, not stored",
+        text: "The weekly hours, minus breaks, blocked time and existing bookings, give the times a patient can choose.",
+      },
+      {
+        title: "One slot, one patient",
+        text: "Each booking checks for an overlap inside a serializable transaction, so two people cannot take the same time.",
+      },
+      {
+        title: "Four roles, four views",
+        text: "Patients book and see their own visits. Therapists set their hours and mark visits as completed. Reception books for others, and admin manages services and staff.",
+      },
+      {
+        title: "Every change leaves a trace",
+        text: "Booking, moving and cancelling are written to a history with who did it and when. Records are hidden, never erased.",
+      },
+    ],
+    limits: [
+      "Text messages are a stub, and email needs a mail server to be set up.",
+      "The reminder job runs, but does not yet reach the patient's own address.",
+      "There are no automated tests yet.",
+    ],
+    liveNote: "There is no public version to open yet.",
+    code: `${gh}/AppointmentSystem`,
+    tint: "#2f9d9a",
+    coverText: ["Pick a time", "Confirm", "Come in"],
   },
   {
     slug: "weather-app",
@@ -279,7 +326,7 @@ export const projects: Project[] = [
     ],
     live: "https://js-projects-roan-gamma.vercel.app",
     code: `${gh}/JS-Projects/tree/main/API%20Integration`,
-    color: { bg: "#5b7186", fg: "#ffffff" },
+    tint: "#5f93c4",
     cover: { src: skySunny, alt: "Weather App showing a clear, sunny sky", caption: "Clear sky, shown with test data." },
     gallery: [
       { src: skyRain, alt: "Weather App showing heavy rain", caption: "Heavy rain, shown with test data." },
@@ -302,7 +349,7 @@ export const projects: Project[] = [
     ],
     liveNote: "Not deployed yet.",
     code: `${gh}/JS-Projects/tree/main/Shoping%20Cart`,
-    color: { bg: "#3c4f80", fg: "#ffffff" },
+    tint: "#5f78d6",
     cover: { src: cart, alt: "Lamp shop with three lit lamps and a cart totalling $179.97", caption: "Three lamps in the cart, three lamps lit." },
     gallery: [{ src: cartPhone, alt: "The lamp shop on a phone", caption: "On a phone.", phone: true }],
   },
@@ -321,7 +368,7 @@ export const projects: Project[] = [
     ],
     liveNote: "Not deployed yet.",
     code: `${gh}/JS-Projects/tree/main/To%20Do%20List`,
-    color: { bg: "#401819", fg: "#ffffff" },
+    tint: "#a0484f",
     cover: { src: todo, alt: "To-do list with a large date partly filled with colour", caption: "One of five tasks done, so one fifth of the date is filled." },
     gallery: [{ src: todoPhone, alt: "The to-do list on a phone", caption: "On a phone.", phone: true }],
   },
@@ -339,7 +386,7 @@ export const projects: Project[] = [
     ],
     live: "https://currency-converter-react-lime.vercel.app",
     code: `${gh}/Currency-Converter-React`,
-    color: { bg: "#1f5a43", fg: "#ffffff" },
+    tint: "#2f8f68",
     cover: { src: currency, alt: "Currency converter showing 100 US dollars in Pakistani rupees", caption: "Dollars to rupees." },
   },
   {
@@ -356,7 +403,7 @@ export const projects: Project[] = [
     ],
     live: "https://ecommerce-site-tawny-mu.vercel.app",
     code: `${gh}/ecommerce-site`,
-    color: { bg: "#e9e2d6", fg: "#10151c" },
+    tint: "#b98a4e",
     cover: { src: hoorains, alt: "Home page of Hoorain's Collection with clothing photographs", caption: "The home page." },
   },
   {
@@ -374,7 +421,7 @@ export const projects: Project[] = [
     ],
     live: "https://premium-prototype.vercel.app",
     code: `${gh}/Premium-Prototype`,
-    color: { bg: "#cfe3dd", fg: "#10151c" },
+    tint: "#3f9a86",
     cover: { src: sfsb, alt: "SFSB Group home page about visas for Germany", caption: "The home page, marked as a prototype." },
   },
   {
@@ -391,7 +438,7 @@ export const projects: Project[] = [
     ],
     live: "https://frontend-tau-three-63.vercel.app",
     code: `${gh}/Frontend`,
-    color: { bg: "#d2512e", fg: "#10151c" },
+    tint: "#cc5a3c",
     cover: { src: signup, alt: "Signup form beside an illustration of a blue door opening", caption: "Six of nine fields filled in." },
   },
   {
@@ -408,7 +455,7 @@ export const projects: Project[] = [
     ],
     liveNote: "It is an API with no interface.",
     code: `${gh}/express-digi-correct`,
-    color: { bg: "#e6d3a8", fg: "#10151c" },
+    tint: "#c79a45",
     coverText: ["POST /teas", "GET /teas", "GET /teas/:id", "PUT /teas/:id", "DELETE /teas/:id"],
   },
   {
@@ -428,7 +475,7 @@ export const projects: Project[] = [
     liveNote: "It runs from the command line.",
     code: "https://github.com/striderr1o1/huffman-encoder",
     codeNote: "The repository belongs to a teammate.",
-    color: { bg: "#b9c4d6", fg: "#10151c" },
+    tint: "#7487d8",
     coverText: ["a 00", "d 01", "space 10", "c 110", "b 111"],
   },
   {
@@ -443,26 +490,8 @@ export const projects: Project[] = [
     limits: ["Only the admin choice is connected. The customer and vendor choices are not."],
     liveNote: "It runs in a console.",
     code: `${gh}/OopProject`,
-    color: { bg: "#c7cfc0", fg: "#10151c" },
+    tint: "#7d9468",
     coverText: ["Admin", "Customer", "Vendor"],
-  },
-  {
-    slug: "clinic-appointments",
-    name: "Clinic appointments",
-    kind: "Booking system plan",
-    status: "Experimental",
-    statusNote: "planned, no booking code yet",
-    summary: "A detailed plan for a physiotherapy clinic's booking system in .NET and React.",
-    tech: ["ASP.NET Core 9", "C#"],
-    facts: ["Written plan for clinic booking", "Audit trail designed for every record"],
-    highlights: [
-      { title: "What exists", text: "A written plan that covers the layers, the entities, the roles, and an audit trail in which records are never fully deleted." },
-      { title: "What does not", text: "The code is still the .NET starter template. Booking has not been built." },
-    ],
-    liveNote: "There is nothing to run yet.",
-    code: `${gh}/AppointmentSystem`,
-    color: { bg: "#d5d9e6", fg: "#10151c" },
-    coverText: ["Planned", "Not built yet"],
   },
 ];
 

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#e8ecef" };
+export const viewport: Viewport = { themeColor: "#0f1433" };
 
 const person = {
   "@context": "https://schema.org",
