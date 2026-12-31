@@ -26,7 +26,7 @@ Statuses are `Ongoing`, `Completed`, `Experimental` and `Learning project`. A pr
 
 ## How the look works
 
-Deep green backgrounds, one accent for each main project (`--lime`, `--blossom` or `--aqua`), and one filled panel for its lessons. The tokens are at the top of `globals.css`. `Chapter.tsx` draws a main project, `AppTile.tsx` a smaller one, and `Story.tsx` the integrations, problems and lessons on both the home page and the project page. `src/assets/portrait-cut.webp` is the original photo with its background removed and nothing repainted.
+Dark chocolate and maroon, with cream sections between them. The tokens are at the top of `globals.css`: chocolate is the default, and the `.light` and `.dark` classes switch everything inside them. `.band` is a full-width section that starts with a strip of copper, and `.gloss` is a polished card that lifts and lights up under the pointer (`Shine.tsx`). Each main project uses `--caramel`, `--champagne` or `--rose`. `Chapter.tsx` draws a main project, `AppTile.tsx` a smaller one, and `Story.tsx` the integrations, problems and lessons on both the home page and the project page. `src/assets/portrait-cut.webp` is the original photo with its background removed and nothing repainted.
 
 ## How the 3D works
 

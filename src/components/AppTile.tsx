@@ -6,10 +6,10 @@ import { Status } from "./Status";
 import styles from "./AppTile.module.css";
 
 /** A smaller project: the screen, the tools, and what it connected and taught. */
-export function AppTile({ project: p }: { project: Project }) {
+export function AppTile({ project: p, tone }: { project: Project; tone: "light" | "dark" }) {
   const { integrated, learned } = learning[p.slug];
   return (
-    <article id={p.slug} className={styles.tile}>
+    <article id={p.slug} className={`gloss ${tone} ${styles.tile}`}>
       <Cover project={p} sizes="(max-width: 700px) 92vw, 420px" />
       <div className={styles.body}>
         <h3>{p.name}</h3>

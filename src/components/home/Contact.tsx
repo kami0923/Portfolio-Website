@@ -6,7 +6,7 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className={`wrap section ${styles.contact}`} aria-labelledby="contact-title">
+    <section id="contact" className={`wrap edge ${styles.contact}`} aria-labelledby="contact-title">
       <div className={styles.words}>
         <h2 id="contact-title">Hire me, or build something with me</h2>
         <p>
@@ -20,7 +20,7 @@ export function Contact() {
         </ul>
       </div>
       <Stage name="plane" className={styles.stage} />
-      <div className={styles.form}><ContactForm /></div>
+      <div className={`light gloss ${styles.form}`}><ContactForm /></div>
     </section>
   );
 }

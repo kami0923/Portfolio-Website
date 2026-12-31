@@ -19,7 +19,7 @@ export function Story({ slug, as: H = "h4" }: Props) {
         <H>What I integrated, and how it works</H>
         <dl className={styles.integrated} data-columns={columns(integrated.length)}>
           {integrated.map((x) => (
-            <div key={x.name}><dt>{x.name}</dt><dd>{x.how}</dd></div>
+            <div key={x.name} className="gloss"><dt>{x.name}</dt><dd>{x.how}</dd></div>
           ))}
         </dl>
       </section>
@@ -27,7 +27,7 @@ export function Story({ slug, as: H = "h4" }: Props) {
         <H>Problems, and how I solved them</H>
         <ul className={styles.solved} data-columns={columns(solved.length)}>
           {solved.map((x) => (
-            <li key={x.title}>
+            <li key={x.title} className="gloss dark">
               <strong>{x.title}</strong>
               <p>{x.problem}</p>
               <p className={styles.fix}>{x.fix}</p>
@@ -35,7 +35,7 @@ export function Story({ slug, as: H = "h4" }: Props) {
           ))}
         </ul>
       </section>
-      <section className={`${styles.part} ${styles.learned}`}>
+      <section className={`gloss dark ${styles.part} ${styles.learned}`}>
         <H>What I learned</H>
         <dl data-columns={columns(learned.length)}>
           {learned.map((x) => (

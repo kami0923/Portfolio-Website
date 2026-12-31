@@ -11,11 +11,13 @@ export const metadata: Metadata = {
 
 export default function Work() {
   return (
-    <div className="wrap" style={{ paddingTop: "2rem" }}>
-      <h1>All projects</h1>
-      <Suspense>
-        <WorkIndex />
-      </Suspense>
-    </div>
+    <>
+      <h1 className="wrap" style={{ paddingBlock: "2.25rem 2rem" }}>All projects</h1>
+      <div className="light band">
+        <Suspense>
+          <WorkIndex />
+        </Suspense>
+      </div>
+    </>
   );
 }

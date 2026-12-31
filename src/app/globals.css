@@ -1,33 +1,95 @@
+/* Dark chocolate is the default. `.light` is the cream it alternates with. */
+:root, .dark {
+  --bg: #26130d;
+  --surface: #3b2018;
+  --raised: #512e22;
+  --lift: #63392b;
+  --line: #75493a;
+  --field: #b98f7a;
+  --text: #fcf2e7;
+  --soft: #e2ccbc;
+  --accent: var(--caramel);
+  --accent-strong: #ffd3aa;
+  --on-accent: #2b120b;
+  --button: linear-gradient(180deg, #ffe0bf, #f0b07c 48%, #dd9259 52%, #f3bd8c);
+  --glint: 255 226 201;
+  --shine: 0.13;
+  --shadow: 20 6 3;
+  --shade: 0.2;
+}
 :root {
-  --bg: #0c3429;
-  --surface: #124537;
-  --raised: #1a5545;
-  --lift: #226553;
-  --line: #2d705d;
-  --field: #7fb5a0;
-  --text: #f1f8ee;
-  --soft: #c0d9cb;
-  --dot: #6fcfa6;
-  --lime: #cdf564;
-  --blossom: #ffc4cd;
-  --aqua: #8feedd;
-  --accent: var(--lime);
-  --accent-strong: #dcfb8b;
-  --on-accent: #0a2c22;
-  --amber: var(--blossom);
+  --caramel: #f5b985;
+  --champagne: #f6dcae;
+  --rose: #f7a79b;
+  --dot: #cf6070;
+  --maroon: #6b1629;
+  --metal: linear-gradient(90deg, #7d3a26, #f3bf92 22%, #9c4a35 42%, #ffe3c6 58%, #8c2c3a 78%, #e9a878);
 
   --gutter: clamp(1.15rem, 4.2vw, 4rem);
   /* Every page edge lines up on this, also on very wide screens. */
   --side: max(var(--gutter), calc((100vw - 90rem) / 2));
   --gap: clamp(0.85rem, 1.3vw, 1.25rem);
-  --section: clamp(3.5rem, 6vw, 5.5rem);
+  --section: clamp(3.25rem, 5.5vw, 5rem);
   --radius: 20px;
   --bar: 64px;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
-/* Each main project takes one of three lights, all from the same palette. */
-[data-hue="knowledge"], [data-hue="clock"] { --accent: var(--blossom); --accent-strong: #ffd9df; }
-[data-hue="bag"] { --accent: var(--aqua); --accent-strong: #b5f6ea; }
+.light {
+  --bg: #f4e7d8;
+  --surface: #fffaf3;
+  --raised: #efdcc8;
+  --lift: #e6cdb5;
+  --line: #dcc2aa;
+  --field: #8f6551;
+  --text: #2d140d;
+  --soft: #5e3f32;
+  --accent: #84172f;
+  --accent-strong: #9d2440;
+  --on-accent: #fff1e4;
+  --button: linear-gradient(180deg, #b23a53, #8a1a33 48%, #6f1127 52%, #8f2139);
+  --glint: 255 255 255;
+  --shine: 0.9;
+  --shadow: 88 44 24;
+  --shade: 0.07;
+}
+.dark, .light { color: var(--text); }
+.dark { color-scheme: dark; }
+.light { color-scheme: light; }
+/* Each main project takes one of three metals, all from the same palette. */
+[data-hue="knowledge"], [data-hue="clock"] { --accent: var(--champagne); --accent-strong: #fff0d2; }
+[data-hue="bag"] { --accent: var(--rose); --accent-strong: #ffc9c1; }
+
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* A polished surface: light along the top edge, and a glow that follows the pointer. */
+.gloss {
+  position: relative;
+  border: 1px solid rgb(var(--glint) / calc(var(--shine) * 1.3));
+  background:
+    radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0px), rgb(var(--gleam, var(--glint)) / var(--glow)), transparent 70%),
+    linear-gradient(168deg, rgb(var(--glint) / var(--shine)), transparent 42%),
+    linear-gradient(168deg, transparent 60%, rgb(var(--shadow) / var(--shade))),
+    var(--fill, var(--surface));
+  box-shadow: inset 0 1px 0 rgb(var(--glint) / calc(var(--shine) * 2.2)), 0 2px 5px rgb(var(--shadow) / 0.2), 0 12px 28px -12px rgb(var(--shadow) / 0.45);
+  transition: --glow 0.35s, translate 0.35s var(--ease), box-shadow 0.35s, border-color 0.35s;
+}
+.light .gloss:not(.dark), .light.gloss { --gleam: 214 120 92; border-color: var(--line); }
+@media (hover: hover) {
+  .gloss:hover {
+    --glow: 0.16;
+    translate: 0 -5px;
+    border-color: var(--accent);
+    box-shadow: inset 0 1px 0 rgb(var(--glint) / calc(var(--shine) * 2.2)), 0 4px 8px rgb(var(--shadow) / 0.22), 0 26px 44px -14px rgb(var(--shadow) / 0.62);
+  }
+}
+
+/* A full-width section. A strip of polished copper marks where it starts. */
+.band { position: relative; z-index: 2; padding: var(--section) var(--side); background: var(--bg); }
+.band::before, .edge::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--metal); box-shadow: 0 1px 10px rgb(var(--shadow) / 0.5); }
+.band > h2 { margin-bottom: 1.6rem; }
+.maroon { --bg: #5a1022; background: radial-gradient(70rem 34rem at 82% 0, #8d2540, transparent), linear-gradient(#6b1629, #470b1a); }
+.cocoa { background: radial-gradient(70rem 34rem at 15% 0, #5a3122, transparent), linear-gradient(#3b2018, #26130d); }
+.light.band { background: radial-gradient(60rem 30rem at 85% 0, #fffaf2, transparent), linear-gradient(#f7ecdf, #efdecb); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1.5rem); -webkit-text-size-adjust: 100%; }
@@ -62,28 +124,31 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .skip:focus { top: 0.75rem; }
 
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   min-height: 44px;
-  padding: 0.4rem 1.3rem;
+  padding: 0.4rem 1.35rem;
   border: 1px solid var(--field);
   border-radius: 99px;
   background: none;
-  font-weight: 580;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  overflow: clip;
+  transition: background-color 0.2s, translate 0.25s var(--ease), box-shadow 0.25s;
 }
-.button:hover { background: var(--raised); }
-.button.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.button.solid:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.button:hover { background: var(--raised); translate: 0 -2px; }
+.button.solid { border-color: transparent; background: var(--button); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 8px 20px -8px rgb(var(--shadow) / 0.8); }
+.button.solid:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 14px 26px -8px rgb(var(--shadow) / 0.9); }
+/* A line of light crosses the button. */
+.button.solid::after { content: ""; position: absolute; inset: -20% auto -20% 0; width: 34%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent); transform: translateX(-180%) skewX(-18deg); }
+.button.solid:hover::after { transform: translateX(420%) skewX(-18deg); transition: transform 0.75s var(--ease); }
 
 /* The one surface everything sits on. */
-.panel { padding: clamp(1.15rem, 1.9vw, 1.6rem); border-radius: var(--radius); background: var(--surface); }
-.section { margin-top: var(--section); }
-.section > h2 { margin-bottom: 1.4rem; }
+.panel { padding: clamp(1.15rem, 1.9vw, 1.6rem); border-radius: var(--radius); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chips > li { padding: 0.22rem 0.75rem; border-radius: 99px; background: var(--raised); font-size: 0.88rem; }

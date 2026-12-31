@@ -1,4 +1,4 @@
-import { beads, orbits, ROLL, TILT } from "@/lib/orbits";
+import { beads, beadTone, orbits, ROLL, TILT } from "@/lib/orbits";
 
 const n = (v: number) => v.toFixed(3);
 const flat = Math.sin(TILT);
@@ -26,7 +26,7 @@ export function OrbitsStill({ half, className }: { half: "back" | "front"; class
               cx={n(Math.cos(b.angle) * orbits[b.project])}
               cy={n(Math.sin(b.angle) * orbits[b.project] * flat)}
               r={front ? 0.018 : 0.012}
-              fill={i % 3 ? "var(--accent)" : "var(--text)"}
+              fill={["var(--dot)", "var(--accent)", "var(--text)"][beadTone(i)]}
               opacity={front ? 1 : 0.7}
             />
           ) : null,

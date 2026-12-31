@@ -1,5 +1,6 @@
 import { projects } from "@/content/projects";
 import { random } from "./random";
+import { TONE } from "./shapes";
 
 /**
  * The hero: every project is an orbit, and every fact about it is a bead on
@@ -22,6 +23,9 @@ export const beads: Bead[] = projects.flatMap((p, project) => {
     angle: start + ((fact + (rand() - 0.5) * 0.5) / p.facts.length) * Math.PI * 2,
   }));
 });
+
+/** Cream, caramel and maroon beads, in turn. */
+export const beadTone = (i: number) => [TONE.bright, TONE.accent, TONE.base][i % 3];
 
 /** Radians each second. Closer orbits move faster. */
 export const speed = (radius: number) => 0.075 / radius;

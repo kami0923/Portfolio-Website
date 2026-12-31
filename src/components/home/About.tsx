@@ -5,10 +5,10 @@ import styles from "./About.module.css";
 
 export function About() {
   return (
-    <section id="about" className="wrap section" aria-labelledby="about-title">
+    <section id="about" className="light band" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div className={styles.grid}>
-        <div className="panel">
+        <div className="gloss dark panel">
           <h3>Two stacks, one way of building</h3>
           <div className={styles.prose}>
             <p>
@@ -24,13 +24,13 @@ export function About() {
             </p>
           </div>
         </div>
-        <dl className={`panel ${styles.facts}`}>
+        <dl className={`gloss dark panel ${styles.facts}`}>
           <div><dt>Degree</dt><dd>BS Computer Science, since 2024</dd></div>
           <div><dt>Based in</dt><dd>Islamabad, Pakistan</dd></div>
           <div><dt>English</dt><dd>IELTS 6.5</dd></div>
           <div><dt>German</dt><dd>A1 to B1</dd></div>
         </dl>
-        <div className="panel">
+        <div className="gloss dark panel">
           <h3>How I got here</h3>
           <p className={styles.note}>Dated by when each repository was created.</p>
           <ol className={styles.journey}>
@@ -50,7 +50,7 @@ export function About() {
             ))}
           </ol>
         </div>
-        <div className="panel">
+        <div className="gloss dark panel">
           <h3>What I work with</h3>
           <p className={styles.note}>Each link shows the projects that use it.</p>
           <dl className={styles.skills}>

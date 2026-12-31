@@ -25,14 +25,14 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="wrap section" aria-labelledby="apps-title">
+      <section className="band maroon" aria-labelledby="apps-title">
         <h2 id="apps-title">Front-end apps and websites</h2>
-        <div className={styles.tiles}>{apps.map(getProject).map((p) => <AppTile key={p.slug} project={p} />)}</div>
+        <div className={styles.tiles}>{apps.map(getProject).map((p) => <AppTile key={p.slug} project={p} tone="light" />)}</div>
       </section>
 
-      <section className="wrap section" aria-labelledby="basics-title">
+      <section className="band cocoa" aria-labelledby="basics-title">
         <h2 id="basics-title">Foundations</h2>
-        <div className={styles.tiles}>{basics.map(getProject).map((p) => <AppTile key={p.slug} project={p} />)}</div>
+        <div className={styles.tiles}>{basics.map(getProject).map((p) => <AppTile key={p.slug} project={p} tone="dark" />)}</div>
       </section>
 
       <About />

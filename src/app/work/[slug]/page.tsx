@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
         {p.shape ? <Stage name={p.shape} className={styles.stage} /> : cover}
       </header>
 
-      <div className={styles.sheet}>
+      <div className={`light band ${styles.sheet}`}>
         <section className={styles.built} data-cover={coverInside ? true : undefined}>
           {coverInside && cover}
           <div>

@@ -38,7 +38,7 @@ export function Chapter({ project: p, media }: { project: Project; media?: React
         <Stage name={p.shape!} className={styles.stage} />
       </header>
 
-      <div className={styles.sheet}>
+      <div className={`light band ${styles.sheet}`}>
         <section className={styles.built} data-screen={screen ? true : undefined}>
           {screen}
           <div>

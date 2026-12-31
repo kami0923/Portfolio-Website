@@ -1,4 +1,4 @@
-.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
 .filters > div { flex: 0 1 20rem; }
 .filters > div label, .filters legend { display: block; padding: 0; margin-bottom: 0.4rem; font-weight: 560; }
 .filters input[type="search"] { width: 100%; height: 44px; padding: 0 0.9rem; border: 1px solid var(--field); border-radius: 10px; background: var(--bg); }
@@ -11,10 +11,10 @@
 .filters fieldset input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .count { margin: 1.25rem 0 0.6rem; color: var(--soft); }
 .empty button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
-.list { border-radius: var(--radius); background: var(--surface); overflow: clip; }
+.list { border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 20px 40px -26px rgb(var(--shadow) / 0.6); overflow: clip; }
 .list li + li { border-top: 1px solid var(--line); }
-.list a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) 9.5rem; gap: 0.2rem 1.5rem; align-items: baseline; padding: 0.95rem 1.25rem; text-decoration: none; transition: background-color 0.2s; }
-.list a:hover { background: var(--raised); }
+.list a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) 9.5rem; gap: 0.2rem 1.5rem; align-items: baseline; padding: 0.95rem 1.25rem; text-decoration: none; transition: background-color 0.2s, box-shadow 0.25s; }
+.list a:hover { background: linear-gradient(100deg, var(--raised), var(--surface)); box-shadow: inset 5px 0 0 var(--accent); }
 .list a:focus-visible { outline-offset: -3px; }
 .list h2 { font-size: 1.08rem; }
 .list p { color: var(--soft); }
@@ -27,7 +27,7 @@
 .stage { height: min(58svh, 28rem); }
 .top figure img { width: 100%; }
 .sheet figcaption, .top figcaption { margin-top: 0.5rem; color: var(--soft); font-size: 0.88rem; }
-.sheet { position: relative; z-index: 2; display: grid; gap: clamp(2.2rem, 3.6vw, 3.25rem); padding: clamp(1.2rem, 3vw, 2.75rem); border-radius: 30px; background: var(--surface); }
+.sheet { display: grid; gap: clamp(2.4rem, 4vw, 3.6rem); margin-inline: calc(var(--side) * -1); }
 .sheet h2 { margin-bottom: 1.1rem; font-size: 1.45rem; }
 .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem clamp(1.25rem, 2.4vw, 2.25rem); }
 .pairs dt { margin-bottom: 0.2rem; color: var(--accent); font-weight: 620; }
@@ -36,7 +36,8 @@
 .built[data-cover] .pairs { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem var(--gap); }
-.gallery img { width: 100%; border-radius: 14px; }
+.gallery img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -20px rgb(var(--shadow) / 0.6); transition: translate 0.35s var(--ease); }
+.gallery figure:hover img { translate: 0 -5px; }
 .gallery figure[data-phone] img { width: min(100%, 280px); border-radius: 20px; }
 .next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; margin-top: 1.75rem; }
 .next a { padding-block: 0.6rem; text-underline-offset: 0.3em; text-decoration-color: var(--field); }
@@ -45,7 +46,6 @@
 @media (max-width: 900px) {
   .top, .built[data-cover], .lists { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-row: 1; height: 16rem; }
-  .sheet { margin-inline: calc(var(--gutter) * -0.5); border-radius: 24px; }
   .list a { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) { .gallery { grid-template-columns: minmax(0, 1fr); } }

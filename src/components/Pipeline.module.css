@@ -4,7 +4,7 @@
 .pipeline p { color: var(--soft); font-size: 0.92rem; line-height: 1.45; }
 .pipeline .guide { stroke: var(--accent); stroke-dasharray: 2 4; stroke-width: 1.2; }
 .pipeline .dotted { stroke-dasharray: 0.1 5; stroke-width: 2.6; }
-.pipeline .far { fill: #6fb79b; stroke: none; }
+.pipeline .far { fill: var(--field); stroke: none; }
 .pipeline .near { fill: var(--accent); stroke: none; }
 .pipeline .question { fill: var(--text); stroke: none; }
 .pipeline text { fill: var(--accent); stroke: none; font: 700 14px var(--font-sans), sans-serif; }

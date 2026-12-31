@@ -20,9 +20,9 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { beads, orbits, ROLL, speed, TILT } from "./orbits";
+import { beads, beadTone, orbits, ROLL, speed, TILT } from "./orbits";
 import { random } from "./random";
-import { shape, TONE, type ShapeName } from "./shapes";
+import { shape, type ShapeName } from "./shapes";
 
 /**
  * One cloud of dots for the whole page. Any element with `data-stage` is a
@@ -110,7 +110,14 @@ void main() {
   if (a * vAlpha < 0.01) discard;
   // Beads are lit from above left, dust is flat.
   float light = vSize > 5.0 ? 0.62 + 0.62 * max(0.0, dot(vec3(c, sqrt(max(0.0, 1.0 - d * d))), vec3(-0.4, -0.6, 0.69))) : 1.0;
-  gl_FragColor = vec4(vColor * light, a * vAlpha);
+  vec3 lit = vColor * light;
+  if (vSize > 5.0) {
+    // A small highlight and a warm rim make the beads look polished.
+    vec3 n = vec3(c, sqrt(max(0.0, 1.0 - d * d)));
+    lit += vec3(1.0, 0.93, 0.85) * pow(max(0.0, dot(n, normalize(vec3(-0.35, -0.5, 0.8)))), 26.0) * 0.9;
+    lit += vColor * smoothstep(0.62, 1.0, d) * 0.3;
+  }
+  gl_FragColor = vec4(lit, a * vAlpha);
   #include <colorspace_fragment>
 }`;
 
@@ -342,7 +349,7 @@ export class DotScene {
         const loose = (rand() + rand() - 1) * 0.05 * back;
         position.setXYZ(i, r + loose, head.angle - back * TAIL, loose * 0.7);
         size.setX(i, bead ? 9.5 : 3.4 - back * 2.1);
-        tone.setX(i, i % beads.length % 3 === 0 ? TONE.bright : TONE.accent);
+        tone.setX(i, beadTone(i % beads.length));
         fade.setX(i, bead ? 1 : 0.75 * (1 - back) ** 1.3 + 0.08);
         move.setX(i, 0);
       }
