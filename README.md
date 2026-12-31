@@ -32,4 +32,4 @@ Each dot is one entry from a project's `facts`. `src/lib/field.ts` places them, 
 
 ## Deploy
 
-Vercel builds it with no environment variables. `vercel.json` sets the framework to Next.js, because the Vercel project was first created for Vite.
+Vercel builds it with no environment variables. `vercel.json` sets the framework, build command and output folder, because the Vercel project was first created for Vite.
