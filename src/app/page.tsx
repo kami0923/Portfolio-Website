@@ -10,7 +10,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const apps = ["shopping-cart", "to-do", "currency-converter", "hoorains-collection", "sfsb-group", "login-pages"];
+const apps = ["shopping-cart", "to-do", "currency-converter", "hoorains-collection", "sfsb-group"];
 const basics = ["tea-manager", "huffman-encoder", "restaurant-system"];
 
 export default function Home() {

@@ -12,7 +12,6 @@ import mcOrders from "@/assets/mc-orders.webp";
 import mcOverview from "@/assets/mc-overview.webp";
 import mcSite from "@/assets/mc-site.webp";
 import sfsb from "@/assets/sfsb.webp";
-import signup from "@/assets/signup.webp";
 import skyNight from "@/assets/sky-night.webp";
 import skyRain from "@/assets/sky-rain.webp";
 import skySnow from "@/assets/sky-snow.webp";
@@ -427,22 +426,6 @@ export const projects: Project[] = [
     live: "https://premium-prototype.vercel.app",
     code: `${gh}/Premium-Prototype`,
     cover: { src: sfsb, alt: "SFSB Group home page about visas for Germany", caption: "The home page, marked as a prototype." },
-  },
-  {
-    slug: "login-pages",
-    name: "Login and signup",
-    kind: "Form design",
-    status: "Learning project",
-    summary: "A door that opens a little further with every field you complete.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    facts: ["A door opens as the form fills in", "Form checks with clear messages"],
-    highlights: [
-      { title: "Progress you can see", text: "The illustration counts completed fields and opens the door as you go." },
-      { title: "Front end only", text: "The forms check what you type. They are not connected to a server." },
-    ],
-    live: "https://frontend-tau-three-63.vercel.app",
-    code: `${gh}/Frontend`,
-    cover: { src: signup, alt: "Signup form beside an illustration of a blue door opening", caption: "Six of nine fields filled in." },
   },
   {
     slug: "tea-manager",

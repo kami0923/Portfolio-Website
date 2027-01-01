@@ -282,18 +282,6 @@ export const learning: Record<string, Learning> = {
       { title: "Scroll effects without a library", text: "The browser can already tell when a section is visible." },
     ],
   },
-  "login-pages": {
-    built: ["Login and signup with clear messages", "A door that opens as the form fills"],
-    integrated: [{ name: "Browser validation", how: "Catches empty or wrong fields before anything is sent." }],
-    solved: [
-      { title: "Letting go of the framework", problem: "The first version leaned on Bootstrap.", fix: "The pages now use my own CSS." },
-    ],
-    learned: [
-      { title: "How a good form is built", text: "Labels, the right input types, and errors beside the field." },
-      { title: "Responsive layout", text: "One page for a phone and a desktop, in my own CSS." },
-      { title: "This is half of a login", text: "The server side came later, in my API projects." },
-    ],
-  },
   "tea-manager": {
     built: ["Five REST endpoints in Express"],
     integrated: [

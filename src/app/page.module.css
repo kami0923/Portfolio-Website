@@ -1,3 +1,9 @@
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 @media (max-width: 1050px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+/* Five tiles: two wide ones, then three, so no space is left over. */
+@media (min-width: 1051px) {
+  .tiles:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tiles:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .tiles:has(> :nth-child(5):last-child) > :nth-child(-n + 2) { grid-column: span 3; }
+}
