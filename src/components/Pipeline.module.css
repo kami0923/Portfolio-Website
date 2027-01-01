@@ -1,0 +1,18 @@
+.pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem clamp(0.9rem, 1.6vw, 1.5rem); }
+.pipeline svg { width: 100%; max-width: 150px; margin-left: -4%; fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pipeline h3 { margin: 0.6rem 0 0.25rem; }
+.pipeline p { color: var(--soft); font-size: 0.92rem; line-height: 1.45; }
+.pipeline .guide { stroke: var(--accent); stroke-dasharray: 2 4; stroke-width: 1.2; }
+.pipeline .dotted { stroke-dasharray: 0.1 5; stroke-width: 2.6; }
+.pipeline .far { fill: var(--field); stroke: none; }
+.pipeline .near { fill: var(--accent); stroke: none; }
+.pipeline .question { fill: var(--text); stroke: none; }
+.pipeline text { fill: var(--accent); stroke: none; font: 700 14px var(--font-sans), sans-serif; }
+@media (max-width: 1080px) { .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .pipeline li { display: grid; grid-template-columns: 96px 1fr; column-gap: 1.25rem; align-content: center; }
+  .pipeline svg { grid-row: span 2; align-self: center; margin: 0; }
+  .pipeline h3 { margin: 0 0 0.25rem; align-self: end; }
+}
+.pipeline h3 { font-size: 1.02rem; }

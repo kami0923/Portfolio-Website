@@ -1,0 +1,7 @@
+.stage { position: relative; min-height: 13rem; }
+.stage::before { content: ""; position: absolute; inset: -22% -14%; background: radial-gradient(closest-side, #a02c45 0, #6b162a99 46%, transparent); opacity: 0.7; }
+.stage svg { position: relative; width: 100%; height: 100%; }
+.stage path { fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.base { stroke: var(--dot); }
+.bright { stroke: var(--text); }
+.accent { stroke: var(--accent); }

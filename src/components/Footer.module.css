@@ -1,0 +1,4 @@
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 1.75rem; color: var(--soft); font-size: 0.93rem; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.footer a { padding-block: 0.4rem; text-underline-offset: 0.25em; text-decoration-color: var(--field); }
+.footer a:hover { color: var(--accent); }

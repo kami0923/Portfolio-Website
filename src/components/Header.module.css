@@ -1,0 +1,20 @@
+.header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: var(--bar); padding-inline: var(--side); background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: blur(14px); }
+/* Clear over the hero, solid once the page moves. */
+@supports (animation-timeline: scroll()) {
+  .header { animation: solid linear both; animation-timeline: scroll(); animation-range: 0 140px; }
+  @keyframes solid { from { background: transparent; backdrop-filter: none; } }
+}
+.brand { padding-block: 0.6rem; font-family: var(--font-display), sans-serif; font-size: 1.15rem; font-weight: 620; letter-spacing: -0.02em; text-decoration: none; }
+.toggle { display: none; }
+.nav { display: flex; align-items: center; gap: 0 clamp(1.1rem, 2vw, 1.9rem); }
+.nav a { display: inline-flex; align-items: center; gap: 0.2rem; padding-block: 0.6rem; font-weight: 500; text-decoration: none; transition: color 0.2s; }
+.nav a:hover, .nav a[aria-current] { color: var(--accent); }
+.out { color: var(--soft); }
+
+@media (max-width: 800px) {
+  .toggle { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 550; cursor: pointer; }
+  .nav { display: none; position: absolute; inset: 100% 0 auto; padding: 0.5rem var(--gutter) 1.1rem; background: var(--surface); box-shadow: 0 24px 40px rgb(16 5 2 / 0.7); }
+  .nav a { padding-block: 0.7rem; font-size: 1.12rem; }
+  .header[data-open] .nav { display: grid; }
+  .header[data-open] { animation: none; background: var(--surface); }
+}

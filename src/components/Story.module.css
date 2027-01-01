@@ -1,0 +1,26 @@
+.part > :is(h2, h4) { margin-bottom: 1.1rem; font-size: 1.45rem; }
+.part [data-columns] { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 1.4rem clamp(1.25rem, 2.4vw, 2.25rem); }
+.part [data-columns="4"] { --columns: 4; }
+.part [data-columns="2"] { --columns: 2; }
+.part dt, .solved strong { display: block; margin-bottom: 0.25rem; font-size: 1.04rem; font-weight: 620; line-height: 1.3; }
+
+.part .integrated { gap: var(--gap); }
+.integrated > div { padding: 1rem 1.15rem 1.1rem; border-radius: 16px; }
+.integrated dt { color: var(--accent); }
+.integrated dd { color: var(--soft); }
+
+.part .solved { gap: var(--gap); }
+.solved li { display: flex; flex-direction: column; border-radius: 16px; overflow: clip; }
+.solved strong { padding: 1rem 1.15rem 0; margin: 0 0 0.3rem; }
+.solved p { padding: 0 1.15rem; color: var(--soft); }
+.solved .fix { flex: 1; margin-top: 0.85rem; padding-block: 0.85rem 1.05rem; border-top: 1px solid rgb(var(--glint) / 0.16); background: rgb(var(--glint) / 0.09); color: var(--text); }
+.solved strong { color: var(--accent); }
+
+/* The lessons are the one filled block of each project. */
+.learned { padding: clamp(1.3rem, 2.4vw, 2.1rem); border-radius: 22px; --fill: linear-gradient(155deg, #86203a, #6b1629 45%, #430a18); --shine: 0.09; }
+.learned:hover { --glow: 0.07; translate: none; }
+.learned dt { color: #ffd2a6; }
+.learned dd { color: #fbe6d8; }
+
+@media (max-width: 1150px) { .part [data-columns] { --columns: 2; } }
+@media (max-width: 640px) { .part [data-columns] { --columns: 1; } }
