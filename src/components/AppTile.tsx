@@ -10,7 +10,7 @@ export function AppTile({ project: p, tone }: { project: Project; tone: "light" 
   const { integrated, learned } = learning[p.slug];
   return (
     <article id={p.slug} className={`gloss ${tone} ${styles.tile}`}>
-      <Cover project={p} sizes="(max-width: 700px) 92vw, 420px" />
+      <Cover project={p} sizes="(max-width: 700px) 92vw, 660px" />
       <div className={styles.body}>
         <h3>{p.name}</h3>
         <Status project={p} note={false} />
